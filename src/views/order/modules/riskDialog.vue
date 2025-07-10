@@ -1,0 +1,321 @@
+<template>
+  <el-dialog
+    :title="title"
+    :visible.sync="visible"
+    class="risk-detail"
+    width="86%"
+    append-to-body="true"
+    :before-close="handleClose"
+  >
+    <el-popconfirm title="确认获取最新报告数据吗？" @confirm="onClick">
+      <el-button type="danger" class="updateBtn" slot="reference"
+        >获取最新报告数据</el-button
+      >
+    </el-popconfirm>
+
+    <div v-loading="loading" class="my-custom-spinner">
+      <el-tabs type="card" v-model="activeTab">
+        <el-tab-pane v-if="risk('buer')" :name="RiskType.XINYAN">
+          <span slot="label"><i class="el-icon-date"></i>新颜</span>
+          <div v-if="!isEmptyRiskInfo">
+            <base-info :data="userInfo"></base-info>
+            <operator-info :data="this.operatorInfoData"></operator-info>
+            <personal-info-court
+              :courtData="personalInfoCourtData"
+            ></personal-info-court>
+            <radar-display
+              :data="this.riskInfoData"
+              :update-time="updateTime"
+            ></radar-display>
+          </div>
+          <el-empty v-else description="未获取风控数据"></el-empty>
+        </el-tab-pane>
+        <el-tab-pane :name="RiskType.BAIRONG">
+          <span slot="label"><i class="el-icon-date"></i>百融</span>
+          <div v-if="!isEmptyRiskInfo">
+            <base-info :data="userInfo"></base-info>
+            <detail-table-br :data="riskInfoBaiRongData"></detail-table-br>
+            <!-- <detail-bai-rong :data="riskInfoBaiRongData"></detail-bai-rong> -->
+          </div>
+          <el-empty v-else description="未获取风控数据"></el-empty>
+        </el-tab-pane>
+        <el-tab-pane :name="RiskType.TIANCHUANG">
+          <span slot="label"><i class="el-icon-date"></i>天创</span>
+          <div v-if="Object.keys(daFuData).length">
+            <dafu-risk :data="daFuData"></dafu-risk>
+          </div>
+          <el-empty v-else description="未获取风控数据"></el-empty>
+        </el-tab-pane>
+        <el-tab-pane :name="RiskType.XUANBEI">
+          <span slot="label"><i class="el-icon-date"></i>轩贝租赁信息 </span>
+          <div v-if="Object.keys(xuanBeiLeaseData).length">
+            <xuanbei-risk :data="xuanBeiLeaseData"></xuanbei-risk>
+          </div>
+          <el-empty v-else description="未获取风控数据"></el-empty>
+        </el-tab-pane>
+      </el-tabs>
+    </div>
+  </el-dialog>
+</template>
+<script>
+import { DataTypeCourt, RiskType } from "@/config/enums.js";
+import { OperatorResultDict, OperatorTypeDict } from "@/const/enum";
+import { getUserRiskDetail } from "@/api/order/clientrisk";
+import operatorInfo from "../operatorInfo.vue";
+import personalInfoCourt from "../personalInfoCourt.vue";
+// import detailBaiRong from "./detailBaiRong.vue";
+import detailTableBr from "./detailTableBr.vue";
+import radarDisplay from "../radarDisplay.vue";
+import baseInfo from "./baseInfo.vue";
+import dafuRisk from "./dafuRisk.vue";
+import xuanbeiRisk from "./xuanbeiRisk.vue";
+
+export default {
+  props: {
+    data: { type: Object, default: () => ({}) },
+  },
+  components: {
+    xuanbeiRisk,
+    dafuRisk,
+    detailTableBr,
+    baseInfo,
+    operatorInfo,
+    personalInfoCourt,
+    // detailBaiRong,
+    radarDisplay,
+  },
+  data() {
+    return {
+      updateTime: "",
+      RiskType,
+      operatorInfoData: {},
+      personalInfoCourtData: {},
+      riskInfoData: {},
+      riskInfoBaiRongData: {},
+      userInfo: {},
+      daFuData: {},
+      xuanBeiLeaseData: {},
+      onlineDurationData: {},
+
+      clientId: "",
+      isEmptyRiskInfo: false,
+      loading: true,
+      activeTab: RiskType.XINYAN,
+      // activeTab: RiskType.BAIRONG,
+      formData: {},
+      title: "风控报告",
+      DataTypeCourt,
+      visible: false,
+    };
+  },
+  mounted() {
+    // this.onLoad();
+  },
+  methods: {
+    risk(key) {
+      return this.enable(
+        key,
+        process.env.VUE_APP_RISKID ? process.env.VUE_APP_RISKID : "1"
+      );
+    },
+    jsonToObj(jsonString) {
+      try {
+        const obj = JSON.parse(jsonString);
+        return obj;
+      } catch (error) {
+        console.log("解析风控JSON错误：", error, "jsonString: ", jsonString);
+        return {};
+      }
+    },
+    async onClick() {
+      await this.onLoad(true);
+    },
+    processRiskInfo(resData) {
+      if (Object.keys(resData).length) {
+        this.isEmptyRiskInfo = false;
+        // console.log("---", resData);
+        this.updateTime = resData?.updateTime || "";
+        if (resData.respData) {
+          const riskRes = this.jsonToObj(resData.respData);
+          this.riskInfoData = riskRes.data;
+        } else {
+          console.log("全景雷达报告 json为空!");
+          this.riskInfoData = {};
+        }
+
+        // console.log("riskinfo: ", riskInfo);
+        //在网时长 onlineDurationJson
+        if (resData.onlineDurationJson) {
+          const onlineDuration = this.jsonToObj(resData.onlineDurationJson);
+          this.onlineDurationData = onlineDuration.data;
+        } else {
+          console.log("在网时长 json为空!");
+          this.onlineDurationData = {};
+        }
+
+        //运营商三要素 operatorInfoJson
+        if (resData.operatorInfoJson) {
+          const operatorRes = this.jsonToObj(resData.operatorInfoJson);
+          this.operatorInfoData = operatorRes.data;
+        } else {
+          console.log("运营商三要素 json为空!");
+          this.operatorInfoData = {};
+        }
+
+        // console.log("运营商： ", this.operatorInfo);
+        //法院个人信息 personalInfoCourtJson
+        if (resData.personalInfoCourtJson) {
+          const courtRes = this.jsonToObj(resData.personalInfoCourtJson);
+          this.personalInfoCourtData = courtRes.data;
+        } else {
+          console.log("法院个人信息 json为空!");
+          this.personalInfoCourtData = {};
+        }
+
+        // console.log("法院信息：", this.personalInfoCourt);
+        // 百融风控信息
+        if (resData.brApiDataJson) {
+          const riskBRRes = this.jsonToObj(resData.brApiDataJson);
+          this.riskInfoBaiRongData = riskBRRes;
+        } else {
+          console.log("百融风控信息 json为空!");
+          this.riskInfoBaiRongData = {};
+        }
+        // 天创 ⼤福分 风控信息
+        if (resData.daFuDataJson) {
+          const dafuRes = this.jsonToObj(resData.daFuDataJson);
+          this.daFuData = dafuRes;
+        } else {
+          console.log("天创⼤福分风控信息 json为空!");
+          this.daFuData = {};
+        }
+        this.$set(this, "daFuData", this.daFuData);
+        // console.log("dafu: ", this.daFuData);
+        // 轩贝租赁信息
+        let xuanbeiRes;
+        if (resData.xuanBeiLeaseDataJson) {
+          xuanbeiRes = this.jsonToObj(resData.xuanBeiLeaseDataJson);
+        } else {
+          console.log("轩贝租赁信息 json为空!");
+          xuanbeiRes = {};
+        }
+
+        // 0708 风控报告字段变动
+        const isNew = resData?.isNew; // 1代表是新的结构，需要特殊处理
+        if (isNew === 1) {
+          this.operatorInfoData.resultMsg =
+            OperatorResultDict[this.operatorInfoData.result] || "--";
+          this.operatorInfoData.operator =
+            OperatorTypeDict[this.onlineDurationData?.TelPeriodXh?.operation];
+          // console.log("this", this.operatorInfoData, this.onlineDurationData);
+
+          let final_decision =
+            this.personalInfoCourtData?.Rule?.result?.final_decision;
+          let final_weight =
+            this.personalInfoCourtData?.Rule?.result?.final_weight;
+          let entryList = [];
+          if (this.personalInfoCourtData?.ExecutionLimited) {
+            for (let val of Object.values(
+              this.personalInfoCourtData?.ExecutionLimited
+            )) {
+              if (!val?.sortTimeString) {
+                val.sortTimeString = val.publishdate;
+              }
+              if (!val?.matchRatio) {
+                val.matchRatio = val.signalRating;
+              }
+              if (!val?.body) {
+                val.body = val.signalDesc;
+              }
+              if (!val?.court) {
+                val.court = val.courtname;
+              }
+              if (!val?.caseNo) {
+                val.caseNo = val.casecode;
+              }
+              val.dataType = "common"; // 兼容方案
+              entryList.push(val);
+            }
+          }
+          this.personalInfoCourtData.CourtDetail = { entryList };
+          this.personalInfoCourtData.InfoVerification = {
+            final_decision,
+            final_weight,
+          };
+          this.personalInfoCourtData.code_detail = {};
+        }
+
+        this.$set(this, "xuanBeiLeaseData", xuanbeiRes);
+        // console.log("xuanbeidata", this.xuanBeiLeaseData);
+
+        this.$set(this, "operatorInfoData", this.operatorInfoData);
+        this.$set(this, "personalInfoCourtData", this.personalInfoCourtData);
+        this.$set(this, "riskInfoData", this.riskInfoData);
+        this.$set(this, "riskInfoBaiRongData", this.riskInfoBaiRongData);
+      } else {
+        this.$set(this, "operatorInfo", {});
+        this.$set(this, "personalInfoCourt", {});
+        this.$set(this, "riskInfo", {});
+        this.isEmptyRiskInfo = true;
+      }
+    },
+    onLoad(isNew = false) {
+      this.loading = true;
+      this.time = new Date().getTime();
+      let params = { isNew, id: this.clientId, riskType: this.activeTab };
+      if (isNew) {
+        console.log("获取最新的风控信息参数：", params);
+        // return;
+      }
+      return getUserRiskDetail(params)
+        .then((res) => {
+          //风控信息 respData
+          const resData = res.data?.data;
+          this.processRiskInfo(resData);
+        })
+        .catch((error) => {
+          console.log("获取风控失败error:", error);
+        })
+        .finally(() => {
+          this.loading = false;
+        });
+    },
+    async open(clientId, title, userInfo = {}) {
+      this.$set(this, "userInfo", userInfo);
+      this.clientId = clientId;
+      this.title = title;
+      // console.log("open: ", this.clientId);
+      await this.onLoad();
+      // console.log("loaded: ");
+      this.visible = true;
+    },
+    handleClose(done) {
+      this.activeTab = this.RiskType.XINYAN;
+      // this.activeTab = this.RiskType.BAIRONG;
+      // this.formData = {};
+      done();
+    },
+  },
+  watch: {},
+};
+</script>
+<style scoped lang="scss">
+.risk-detail {
+}
+
+/* 调整加载图标的位置 */
+.my-custom-spinner {
+  ::v-deep .el-loading-mask {
+    .el-loading-spinner {
+      top: 24%;
+    }
+  }
+
+  ::v-deep .el-tabs__content {
+    margin-top: 20px;
+  }
+}
+.updateBtn {
+  margin-bottom: 16px;
+}
+</style>

@@ -2,7 +2,7 @@ import request from '@/router/axios';
 
 export const getList = (current, size, params) => {
   return request({
-    url: '/api/blade-client/pudaorequestlog/list',
+    url: '/api/blade-goods/goodsleaseplan/list',
     method: 'get',
     params: {
       ...params,
@@ -14,7 +14,7 @@ export const getList = (current, size, params) => {
 
 export const getDetail = (id) => {
   return request({
-    url: '/api/blade-client/pudaorequestlog/detail',
+    url: '/api/blade-goods/goodsleaseplan/detail',
     method: 'get',
     params: {
       id
@@ -24,7 +24,7 @@ export const getDetail = (id) => {
 
 export const remove = (ids) => {
   return request({
-    url: '/api/blade-client/pudaorequestlog/remove',
+    url: '/api/blade-goods/goodsleaseplan/remove',
     method: 'post',
     params: {
       ids,
@@ -34,7 +34,7 @@ export const remove = (ids) => {
 
 export const add = (row) => {
   return request({
-    url: '/api/blade-client/pudaorequestlog/submit',
+    url: '/api/blade-goods/goodsleaseplan/submit',
     method: 'post',
     data: row
   })
@@ -42,7 +42,7 @@ export const add = (row) => {
 
 export const update = (row) => {
   return request({
-    url: '/api/blade-client/pudaorequestlog/submit',
+    url: '/api/blade-goods/goodsleaseplan/submit',
     method: 'post',
     data: row
   })
