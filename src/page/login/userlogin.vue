@@ -162,7 +162,7 @@ export default {
           this.$store
             .dispatch("LoginByUsername", this.loginForm)
             .then(() => {
-              console.log("登录成功", this.tagWel.value);
+              console.log("登录成功2", this.tagWel.value);
               router.push({ path: this.tagWel.value });
               // this.$router.push({path: this.tagWel.value});
               loading.close();

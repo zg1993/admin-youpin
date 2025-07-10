@@ -89,7 +89,7 @@
           ></i>
         </div>
       </el-tooltip>
-      <notify-bell></notify-bell>
+      <!-- <notify-bell></notify-bell> -->
 
       <img class="top-bar__img" :src="userInfo.avatar" />
       <el-dropdown>
@@ -126,7 +126,7 @@ import topColor from "./top-color";
 // import topLang from "./top-lang";
 import { updatework, getUser } from "@/api/system/user";
 import { getLastOrderExamine } from "@/api/order/ordermessage";
-import notifyBell from "./modules/notifyBell.vue";
+// import notifyBell from "./modules/notifyBell.vue";
 let timer = null;
 export default {
   components: {
@@ -136,7 +136,7 @@ export default {
     topTheme,
     topLogs,
     topColor,
-    notifyBell,
+    // notifyBell,
     // topLang,
   },
   name: "topOperator",

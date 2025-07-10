@@ -6,9 +6,9 @@ export const SET_COMMON_DICT = "set_common_dict";
 export const CLEAR_DATADICT = "clear_data_dict";
 export const CLEAR_LOCAL_DATADICT = "clear_local_data_dict";
 export const CODE_LIST = [
-  "goods_status",
-  "order_status",
-  "support_platform",
-  "money_status",
+  // "goods_status",
+  // "order_status",
+  // "support_platform",
+  // // "money_status",
   "channel_status",
 ];

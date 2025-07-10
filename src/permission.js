@@ -42,7 +42,7 @@ router.beforeEach(async (to, from, next) => {
         //刷新页面重连 和重login页面进入建立websocket 连接
         if (from.path == "/login" || !from.name) {
           await preloadAudio();
-          websocket.connect();
+          // websocket.connect();
         }
         // 常用数据字典相关逻辑
         // 如果是F5刷新页面，则重新更新部分数据字典（通过用户操作会变动）

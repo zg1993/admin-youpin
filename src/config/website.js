@@ -2,15 +2,15 @@
  * 全局配置文件
  */
 export default {
-  title: process.env.VUE_APP_TITLE+"管理系统",
-  indexTitle: process.env.VUE_APP_TITLE+'管理系统',
-  clientId: 'saber', // 客户端id
-  clientSecret: 'saber_secret', // 客户端密钥
+  title: process.env.VUE_APP_TITLE + "管理系统",
+  indexTitle: process.env.VUE_APP_TITLE + "管理系统",
+  clientId: "saber", // 客户端id
+  clientSecret: "saber_secret", // 客户端密钥
   tenantMode: true, // 是否开启资方模式
   captchaMode: true, // 是否开启验证码模式
   logo: "S",
-  key: 'saber',//配置主键,目前用于存储
-  lockPage: '/lock',
+  key: "saber", //配置主键,目前用于存储
+  lockPage: "/lock",
   tokenTime: 6000,
   //http的status默认放行不才用统一处理的,
   statusWhiteList: [],
@@ -22,23 +22,23 @@ export default {
     params: {},
     query: {},
     meta: {
-      i18n: 'dashboard'
+      i18n: "dashboard",
     },
     group: [],
-    close: false
+    close: false,
   },
   //配置菜单的属性
   menu: {
-    iconDefault: 'iconfont icon-caidan',
+    iconDefault: "iconfont icon-caidan",
     props: {
-      label: 'name',
-      path: 'path',
-      icon: 'source',
-      children: 'children'
-    }
+      label: "name",
+      path: "path",
+      icon: "source",
+      children: "children",
+    },
   },
   // 授权地址
-  authUrl: 'http://localhost/blade-auth/oauth/render',
+  authUrl: "http://localhost/blade-auth/oauth/render",
   // 报表设计器地址(cloud端口为8108,boot端口为80)
-  reportUrl: 'http://localhost:8108/ureport',
-}
+  reportUrl: "http://localhost:8108/ureport",
+};
