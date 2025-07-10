@@ -1,0 +1,79 @@
+{
+  "name": "houtaiguanli",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "test": "node test.js",
+    "tbuild": "node testBuild.js",
+    "serve": "vue-cli-service serve --modern",
+    "build": "vue-cli-service build",
+    "lint": "vue-cli-service lint"
+  },
+  "dependencies": {
+    "@babel/plugin-proposal-optional-chaining": "^7.21.0",
+    "avue-plugin-ueditor": "^0.2.9",
+    "axios": "^0.18.0",
+    "babel-polyfill": "^6.26.0",
+    "better-scroll": "^2.0.2",
+    "classlist-polyfill": "^1.2.0",
+    "core-js": "^3.8.3",
+    "dayjs": "^1.11.13",
+    "echarts": "^5.6.0",
+    "element-ui": "^2.15.13",
+    "file-saver": "^2.0.2",
+    "html2canvas": "^1.4.1",
+    "js-cookie": "^2.2.0",
+    "jspdf": "^2.5.1",
+    "lodash": "^4.17.19",
+    "nprogress": "^0.2.0",
+    "portal-vue": "^2.1.7",
+    "qrcode": "^1.5.3",
+    "qrcodejs2": "^0.0.2",
+    "style-resources-loader": "^1.5.0",
+    "vue": "^2.6.1",
+    "vue-clipboard2": "^0.3.3",
+    "vue-fragment": "^1.6.0",
+    "vue-i18n": "^8.7.0",
+    "vue-pdf": "^4.3.0",
+    "vue-router": "^3.0.1",
+    "vuedraggable": "^2.24.0",
+    "vuex": "^3.4.0"
+  },
+  "devDependencies": {
+    "script-loader": "^0.7.2",
+    "node-gyp": "^5.0.6",
+    "compression-webpack-plugin": "^4.0.0",
+    "mockjs": "^1.0.1-beta3",
+    "@babel/core": "^7.12.16",
+    "@babel/eslint-parser": "^7.12.16",
+    "@vue/cli-plugin-babel": "~5.0.0",
+    "@vue/cli-plugin-eslint": "~5.0.0",
+    "@vue/cli-service": "~5.0.0",
+    "eslint": "^7.32.0",
+    "eslint-plugin-vue": "^8.0.3",
+    "vue-loader": "^17.4.2",
+    "vue-template-compiler": "^2.7.16",
+    "chai": "^4.1.2",
+    "node-sass": "^6.0.1",
+    "sass-loader": "10.x"
+  },
+  "eslintConfig": {
+    "root": true,
+    "env": {
+      "node": true
+    },
+    "extends": [
+      "plugin:vue/essential",
+      "eslint:recommended"
+    ],
+    "parserOptions": {
+      "parser": "@babel/eslint-parser"
+    },
+    "rules": {}
+  },
+  "browserslist": [
+    "> 1%",
+    "last 2 versions",
+    "not dead"
+  ]
+}

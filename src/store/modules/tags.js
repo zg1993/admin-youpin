@@ -1,0 +1,99 @@
+import { setStore, getStore } from "@/util/store";
+import { diff, keepLastDuplicates } from "@/util/util";
+import website from "@/config/website";
+const isFirstPage = website.isFirstPage;
+const tagWel = website.fistPage;
+const tagObj = {
+  label: "", //标题名称
+  value: "", //标题的路径
+  params: "", //标题的路径参数
+  query: "", //标题的参数
+  meta: {}, //额外参数
+  group: [], //分组
+};
+//处理首个标签
+function setFistTag(list) {
+  if (list.length == 1) {
+    list[0].close = false;
+  } else {
+    list.forEach((ele) => {
+      if (ele.value === tagWel.value && isFirstPage === false) {
+        ele.close = false;
+      } else {
+        ele.close = true;
+      }
+    });
+  }
+}
+
+const navs = {
+  state: {
+    tagList: getStore({ name: "tagList" }) || [],
+    tag: getStore({ name: "tag" }) || tagObj,
+    tagWel: tagWel,
+    tagRecords: getStore({ name: "tagRecords" }) || [],
+  },
+  actions: {},
+  mutations: {
+    ADD_TAG: (state, action) => {
+      state.tag = action;
+      setStore({ name: "tag", content: state.tag, type: "session" });
+      let tagIndex = state.tagList.findIndex((ele) => diff(ele, action));
+      // 记录用户操作的tag记录
+      let lenRecords = state.tagRecords.length;
+      let tagValue = action.value;
+      if (lenRecords) {
+        let lastRecord = state.tagRecords[lenRecords - 1];
+        if (tagValue != lastRecord) {
+          state.tagRecords.push(tagValue);
+        }
+      } else {
+        state.tagRecords.push(tagValue);
+      }
+      // 防止过长
+      if (lenRecords > 50) {
+        state.tagRecords = keepLastDuplicates(state.tagRecords);
+      }
+      setStore({
+        name: "tagRecords",
+        content: state.tagRecords,
+        type: "session",
+      });
+      // console.log("tag Index: ", tagIndex);
+      if (tagIndex !== -1) {
+        return;
+      }
+      state.tagList.push(action);
+      setFistTag(state.tagList);
+      setStore({ name: "tagList", content: state.tagList, type: "session" });
+    },
+    DEL_TAG: (state, action) => {
+      state.tagList = state.tagList.filter((item) => {
+        //   console.log("比较",item,action)
+        return !diff(item, action);
+      });
+      //   console.log("结果",state.tagList)
+      setFistTag(state.tagList);
+      setStore({ name: "tagList", content: state.tagList, type: "session" });
+    },
+    DEL_ALL_TAG: (state) => {
+      state.tagList = [state.tagWel];
+      setStore({ name: "tagList", content: state.tagList, type: "session" });
+    },
+    DEL_TAG_OTHER: (state) => {
+      state.tagList = state.tagList.filter((item) => {
+        if (item.value === state.tag.value) {
+          return true;
+        } else if (
+          !website.isFirstPage &&
+          item.value === website.fistPage.value
+        ) {
+          return true;
+        }
+      });
+      setFistTag(state.tagList);
+      setStore({ name: "tagList", content: state.tagList, type: "session" });
+    },
+  },
+};
+export default navs;
