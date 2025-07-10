@@ -9,7 +9,7 @@ import {
   loginBySocial,
   getUserInfo,
   getMenu,
-  getTopMenu,
+  // getTopMenu,
   logout,
   refreshToken,
   getButtons,
