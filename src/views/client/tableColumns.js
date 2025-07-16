@@ -59,6 +59,7 @@ export const userColumn = [
     minWidth: 60,
     prop: "age",
   },
+
   {
     label: "手机型号",
     prop: "deviceModel",
@@ -81,22 +82,6 @@ export const userColumn = [
       }));
     },
   },
-  // {
-  //   label: "头像",
-  //   span: 24,
-  //   editDisplay: false,
-  //   prop: "headImage",
-  //   type: "img",
-  //   fileType: "img",
-  //   alone: true,
-  // },
-  // {
-  //   label: "昵称",
-  //   prop: "nickname",
-  //   minWidth: 100,
-  //   // overHidden: true,
-  //   // showOverflowTooltip: true,
-  // },
   {
     label: "手机号码",
     prop: "phone",
@@ -113,6 +98,7 @@ export const userColumn = [
       },
     ],
   },
+
   {
     label: "创建时间",
     prop: "createTime",
@@ -126,19 +112,84 @@ export const userColumn = [
       },
     ],
   },
+
   {
-    label: "审核通过时间",
-    minWidth: 100,
-    prop: "authTime",
-    editDisplay: false,
-    rules: [
+    label: "",
+    // label: "客户信息",
+    prop: "clientExtendInfo",
+    children: [
       {
-        required: false,
-        message: "请输入审核通过时间",
-        trigger: "blur",
+        label: "公司名称",
+        minWidth: 120,
+        prop: "companyName",
+
+        rules: [{ required: true, message: "请输入公司名称" }],
+        bind: "clientExtendInfo.companyName",
+      },
+      {
+        label: "家庭住址",
+        minWidth: 140,
+        prop: "familyAddress",
+
+        bind: "clientExtendInfo.familyAddress",
+      },
+      {
+        label: "雇佣时间",
+        minWidth: 80,
+        prop: "employTime",
+        bind: "clientExtendInfo.employTime",
+      },
+      {
+        label: "常驻城市",
+        minWidth: 120,
+        prop: "residentCity",
+        bind: "clientExtendInfo.residentCity",
+      },
+      {
+        label: "产权房",
+        minWidth: 120,
+        prop: "residenceHouse",
+        bind: "clientExtendInfo.residenceHouse",
+      },
+      {
+        label: "京东白条",
+        minWidth: 80,
+        prop: "jdWhiteBar",
+        bind: "clientExtendInfo.jdWhiteBar",
+      },
+      {
+        label: "花呗",
+        minWidth: 80,
+        prop: "aliTokio",
+        bind: "clientExtendInfo.aliTokio",
+      },
+      {
+        label: "逾期记录",
+        minWidth: 80,
+        prop: "overdueRecord",
+        bind: "clientExtendInfo.overdueRecord",
       },
     ],
   },
+  {
+    label: "芝麻分",
+    minWidth: 80,
+    prop: "sesameSeeds",
+  },
+
+  // {
+  //   label: "审核通过时间",
+  //   minWidth: 100,
+  //   prop: "authTime",
+  //   editDisplay: false,
+  //   rules: [
+  //     {
+  //       required: false,
+  //       message: "请输入审核通过时间",
+  //       trigger: "blur",
+  //     },
+  //   ],
+  // },
   {
     label: "实名认证",
     prop: "isAuth",
@@ -159,50 +210,7 @@ export const userColumn = [
       },
     ],
   },
-  {
-    // slot: true,
-    label: "是否下单",
-    prop: "placeOrder",
-    type: "select",
-    search: true,
-    searchSpan: 4,
-    clearable: true,
-    editDisplay: false,
-    minWidth: 120,
-    dicData: [
-      {
-        label: "否",
-        value: 0,
-      },
-      {
-        label: "是",
-        value: 1,
-      },
-    ],
-    html: true,
-    formatter: (row, column, cellValue, index) => {
-      const directPurchaseOrderNum = row.directPurchaseOrderNum;
-      const periodizationOrderNum = row.periodizationOrderNum;
-      // 0609 cancelOrderNum 取消订单数量、refuseOrderNum 拒绝订单数量
-      let text1 =
-        row.cancelOrderNum > 0 ? `<br>取消订单数量：${row.cancelOrderNum}` : "";
-      let text2 =
-        row.refuseOrderNum > 0 ? `<br>拒绝订单数量：${row.refuseOrderNum}` : "";
-      let text = text1 + text2;
-      if (directPurchaseOrderNum === 0 && periodizationOrderNum === 0) {
-        return "否";
-      } else if (directPurchaseOrderNum > 0 && periodizationOrderNum > 0) {
-        return (
-          `直购:${directPurchaseOrderNum}单,分期:${periodizationOrderNum}单` +
-          text
-        );
-      } else if (directPurchaseOrderNum > 0) {
-        return `直购:${directPurchaseOrderNum}单` + text;
-      } else {
-        return `分期:${periodizationOrderNum}单` + text;
-      }
-    },
-  },
+
   // {
   //   label: "状态",
   //   prop: "isDisabled",
@@ -282,32 +290,15 @@ export const userColumn = [
     editDisplay: false,
     viewDisplay: false,
   },
-
-  {
-    label: "初始额度",
-    prop: "userCreditLimitInit",
-    formatter: ({ userCreditLimitInit }) => formatMoney(userCreditLimitInit),
-  },
-  {
-    label: "已使用额度",
-    prop: "freezeCreditLimit",
-    formatter: ({ freezeCreditLimit }) => formatMoney(freezeCreditLimit),
-    minWidth: 90,
-  },
-  {
-    label: "剩余额度",
-    prop: "userCreditLimit",
-    formatter: ({ userCreditLimit }) => formatMoney(userCreditLimit),
-  },
-  {
-    label: "账号状态",
-    prop: "status",
-    // slot: true,
-    type: "select",
-    disabled: true,
-    dicData: [
-      { label: "正常", value: 1 },
-      { label: "已注销", value: -1 },
-    ],
-  },
+  // {
+  //   label: "账号状态",
+  //   prop: "status",
+  //   // slot: true,
+  //   type: "select",
+  //   disabled: true,
+  //   dicData: [
+  //     { label: "正常", value: 1 },
+  //     { label: "已注销", value: -1 },
+  //   ],
+  // },
 ];

@@ -33,43 +33,7 @@
           :dicData="column.dicData"
         ></tag-common>
       </template>
-      <!-- industryBlacklist  1 命中 0未命中 -1未认证（0606） -->
-      <!-- <template slot="industryBlacklist" slot-scope="{ row }">
-        <el-tag
-          :type="
-            row.industryBlacklist > 0
-              ? 'danger'
-              : row.industryBlacklist
-              ? 'info'
-              : 'success'
-          "
-          >{{
-            row.industryBlacklist > 0
-              ? "命中"
-              : row.industryBlacklist
-              ? "未认证"
-              : "未命中"
-          }}</el-tag
-        >
-      </template>
-      <template slot="isRisk" slot-scope="{ row }">
-        <el-tag :type="isRiskTag(row.isRisk)">{{
-          IsRiskDict[row.isRisk]
-        }}</el-tag>
-      </template> -->
-      <!-- <template slot="placeOrder" slot-scope="{ row }">
-        <span
-          :style="{
-            color: row.placeOrder == CommonWhetherEnum.YES ? 'red' : '',
-          }"
-          >{{ row.placeOrder == CommonWhetherEnum.YES ? "是" : "否" }}</span
-        >
-      </template> -->
-      <!-- <template v-for="col in tagColumns" #[`${col.prop}Tag`]="{ row }">
-        <el-tag :type="getTagType(row[col.prop])" :key="col">{{
-          row[col.prop]
-        }}</el-tag>
-      </template> -->
+
       <template slot="menuLeft">
         <el-button
           type="warning"
@@ -86,6 +50,7 @@
           size="small"
           v-if="permission.client_edit && row.isDisabled == 0"
           @click="changeStatus(row, 1)"
+          v-show="false"
           >拉黑
         </el-button>
         <el-button
@@ -106,7 +71,7 @@
         <el-button
           type="text"
           size="small"
-          v-if="permission.clientrisk_view && row.isRisk != -1"
+          v-if="permission.clientrisk_view"
           @click="showDialogPage(row, 'clientRisk')"
           >风控报告
         </el-button>
@@ -353,6 +318,8 @@ export default {
       );
     },
     rowUpdate(row, index, done, loading) {
+      console.log("-rowupdate: ", row);
+      // return;
       update(row).then(
         () => {
           done();

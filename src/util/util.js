@@ -463,7 +463,7 @@ export function getDateRange(startDate, endDate, dateFormat = "MM-DD") {
 export function formAssign(target, source) {
   if (source && Object.keys(source).length) {
     for (let [k, v] of Object.entries(source)) {
-      if ((v == "" && target[k]) || v == -1) {
+      if ((v == "" && target[k]) || v == -1 || k == "clientExtendInfo") {
         // console.log(`${k}: ${v}`);
       } else {
         target[k] = v;

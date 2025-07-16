@@ -64,13 +64,13 @@
           <!--            <el-button slot="reference" type="text" icon="el-icon-picture-outline" size="mini" >微信二维码</el-button>-->
           <!--          </el-popover>-->
           <!--          <el-button type="text" icon="el-icon-edit-outline" size="mini" @click="openPoster(row)">引流模板</el-button>-->
-          <el-button
+          <!-- <el-button
             type="text"
             icon="el-icon-s-operation"
             size="mini"
             @click="showOrders(row.id)"
             >订单列表</el-button
-          >
+          > -->
           <el-button
             v-permission="['admin']"
             type="text"
@@ -425,99 +425,99 @@ export default {
             prop: "applyNum",
             formatter: ({ applyNum }) => formatMoney(applyNum),
           },
-          {
-            label: "下单数量",
-            addDisplay: false,
-            editDisplay: false,
-            prop: "allOrders",
-            formatter: ({ allOrders }) => formatMoney(allOrders),
-          },
-          {
-            label: "机审不通过",
-            addDisplay: false,
-            editDisplay: false,
-            minWidth: 90,
-            prop: "auditRefuse",
-            formatter: ({ auditRefuse }) => formatMoney(auditRefuse),
-          },
-          {
-            label: "通过率（%）",
-            addDisplay: false,
-            editDisplay: false,
-            minWidth: 100,
-            prop: "passingRate",
-          },
+          // {
+          //   label: "下单数量",
+          //   addDisplay: false,
+          //   editDisplay: false,
+          //   prop: "allOrders",
+          //   formatter: ({ allOrders }) => formatMoney(allOrders),
+          // },
+          // {
+          //   label: "机审不通过",
+          //   addDisplay: false,
+          //   editDisplay: false,
+          //   minWidth: 90,
+          //   prop: "auditRefuse",
+          //   formatter: ({ auditRefuse }) => formatMoney(auditRefuse),
+          // },
+          // {
+          //   label: "通过率（%）",
+          //   addDisplay: false,
+          //   editDisplay: false,
+          //   minWidth: 100,
+          //   prop: "passingRate",
+          // },
 
-          {
-            label: "审核中订单",
-            addDisplay: false,
-            editDisplay: false,
-            minWidth: 90,
-            prop: "examineOrders",
-          },
-          {
-            label: "审核拒绝订单",
-            addDisplay: false,
-            editDisplay: false,
-            minWidth: 108,
-            prop: "examineRefuse",
-          },
-          {
-            label: "待签合同订单",
-            minWidth: 108,
-            addDisplay: false,
-            editDisplay: false,
-            prop: "waitContract",
-          },
-          {
-            label: "待发货订单",
-            minWidth: 90,
-            addDisplay: false,
-            editDisplay: false,
-            prop: "waitSend",
-          },
-          {
-            label: "待收货订单",
-            minWidth: 90,
-            addDisplay: false,
-            editDisplay: false,
-            prop: "waitReceive",
-          },
-          {
-            label: "合约中订单",
-            minWidth: 90,
-            addDisplay: false,
-            editDisplay: false,
-            prop: "contractOrders",
-          },
-          {
-            label: "逾期订单",
-            minWidth: 90,
-            addDisplay: false,
-            editDisplay: false,
-            prop: "overdueOrders",
-          },
-          {
-            label: "逾期率（%）",
-            addDisplay: false,
-            editDisplay: false,
-            prop: "overdueRate",
-            minWidth: 108,
-          },
-          {
-            label: "已取消订单",
-            addDisplay: false,
-            editDisplay: false,
-            minWidth: 90,
-            prop: "cancelOrders",
-          },
-          {
-            label: "已完结订单",
-            minWidth: 90,
-            addDisplay: false,
-            editDisplay: false,
-            prop: "endOrders",
-          },
+          // {
+          //   label: "审核中订单",
+          //   addDisplay: false,
+          //   editDisplay: false,
+          //   minWidth: 90,
+          //   prop: "examineOrders",
+          // },
+          // {
+          //   label: "审核拒绝订单",
+          //   addDisplay: false,
+          //   editDisplay: false,
+          //   minWidth: 108,
+          //   prop: "examineRefuse",
+          // },
+          // {
+          //   label: "待签合同订单",
+          //   minWidth: 108,
+          //   addDisplay: false,
+          //   editDisplay: false,
+          //   prop: "waitContract",
+          // },
+          // {
+          //   label: "待发货订单",
+          //   minWidth: 90,
+          //   addDisplay: false,
+          //   editDisplay: false,
+          //   prop: "waitSend",
+          // },
+          // {
+          //   label: "待收货订单",
+          //   minWidth: 90,
+          //   addDisplay: false,
+          //   editDisplay: false,
+          //   prop: "waitReceive",
+          // },
+          // {
+          //   label: "合约中订单",
+          //   minWidth: 90,
+          //   addDisplay: false,
+          //   editDisplay: false,
+          //   prop: "contractOrders",
+          // },
+          // {
+          //   label: "逾期订单",
+          //   minWidth: 90,
+          //   addDisplay: false,
+          //   editDisplay: false,
+          //   prop: "overdueOrders",
+          // },
+          // {
+          //   label: "逾期率（%）",
+          //   addDisplay: false,
+          //   editDisplay: false,
+          //   prop: "overdueRate",
+          //   minWidth: 108,
+          // },
+          // {
+          //   label: "已取消订单",
+          //   addDisplay: false,
+          //   editDisplay: false,
+          //   minWidth: 90,
+          //   prop: "cancelOrders",
+          // },
+          // {
+          //   label: "已完结订单",
+          //   minWidth: 90,
+          //   addDisplay: false,
+          //   editDisplay: false,
+          //   prop: "endOrders",
+          // },
         ],
       };
       if (!this.userInfo.tenantId.includes("000000")) {
