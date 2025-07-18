@@ -1,146 +1,288 @@
 <template>
-  <div>
-    <el-form
-      ref="forms"
-      :model="sales"
-      label-width="140px"
-      :rules="rules"
-      size="small"
+  <basic-container>
+    <avue-crud
+      :option="option"
+      :table-loading="loading"
+      :data="data"
+      :page="page"
+      :permission="permissionList"
+      :before-open="beforeOpen"
+      v-model="form"
+      ref="crud"
+      @row-update="rowUpdate"
+      @row-save="rowSave"
+      @row-del="rowDel"
+      @search-change="searchChange"
+      @search-reset="searchReset"
+      @selection-change="selectionChange"
+      @current-change="currentChange"
+      @size-change="sizeChange"
+      @on-load="onLoad"
     >
-      <div>
-        <el-card>
-          <div style="width: 1000px">
-            <el-row>
-              <el-col :span="12">
-                <el-form-item label="客服联系电话：" prop="mobile">
-                  <el-input v-model="sales.mobile"></el-input>
-                </el-form-item>
-              </el-col>
-            </el-row>
-            <el-form-item label="微信二维码图片：" prop="fileUrl">
-              <el-upload
-                action="/api/blade-resource/oss/endpoint/put-file"
-                list-type="picture-card"
-                :class="{ hide: sales.fileUrl.length > 0 }"
-                :limit="1"
-                :headers="headers"
-                :file-list="fileUrl"
-                :on-preview="(file) => handlePictureCardPreview(file)"
-                :on-success="(res, file) => onSuccessPhoto(res, file)"
-                :on-remove="(file, fileList) => handleRemove(file, fileList)"
-              >
-                <i class="el-icon-plus" v-if="sales.fileUrl.length == 0"></i>
-              </el-upload>
-              <el-dialog :visible.sync="images.isShow">
-                <img width="100%" :src="images.url" alt="" />
-              </el-dialog>
-            </el-form-item>
-          </div>
-          <el-button
-            type="primary"
-            @click="handleService"
-            size="small "
-            style="margin: 20px 0 20px 140px"
-            >保存</el-button
-          >
-        </el-card>
-      </div>
-    </el-form>
-  </div>
+      <template slot="menuLeft">
+        <el-button
+          type="danger"
+          size="small"
+          icon="el-icon-delete"
+          plain
+          v-if="permission.indexcoupongoods_delete"
+          @click="handleDelete"
+          >删 除
+        </el-button>
+      </template>
+      <template #fileUrl="{ row }">
+        <span v-copy="row.fileUrl" style="color: #409eff">{{
+          row.fileUrl
+        }}</span>
+      </template>
+    </avue-crud>
+    <!-- <tele-assign-dlg
+      ref="teleAssignRef"
+      @refresh-list="onRefreshList"
+    ></tele-assign-dlg> -->
+  </basic-container>
 </template>
 
 <script>
-import { headers } from "../../util/auth";
-import { saveService, getService } from "@/api/system/service";
+import {
+  getServiceList as getList,
+  getService as getDetail,
+  saveService,
+  // add,
+  // update,
+  deleteService as remove,
+} from "@/api/system/service";
+import { mapGetters } from "vuex";
+
+import { trimmedParams } from "@/util/util";
+
 export default {
   data() {
     return {
-      sales: {
-        mobile: "",
-        fileUrl: [],
+      form: {},
+      query: {},
+      loading: true,
+      page: {
+        pageSize: 10,
+        currentPage: 1,
+        total: 0,
       },
-      rules: {
-        mobile: [
-          { required: true, message: "请输入客服联系电话", trigger: "blur" },
-        ],
-        fileUrl: [
+      selectionList: [],
+      option: {
+        height: "auto",
+        calcHeight: 210,
+        searchShow: true,
+        searchMenuSpan: 6,
+        tip: false,
+        border: true,
+        index: true,
+        viewBtn: false,
+        // selection: true,
+        // editBtn: true,
+        column: [
           {
-            required: true,
-            validator: this.fileMustUpload,
-            trigger: "change",
+            label: "客服名称",
+            prop: "contactName",
+            addDisplay: true,
+            editDisplay: true,
+            search: true,
+            span: 24,
+            rules: [
+              {
+                required: true,
+                message: "请输入客服名称",
+                trigger: "blur",
+              },
+            ],
+            minWidth: 80,
           },
+
+          {
+            label: "链接地址",
+            prop: "fileUrl",
+            minWidth: 300,
+            slot: true,
+            span: 24,
+          },
+          {
+            label: "创建时间",
+            prop: "createTime",
+            minWidth: 108,
+            addDisplay: false,
+            editDisplay: false,
+          },
+          // {
+          //   label: "排序",
+          //   prop: "sort",
+          //   rules: [
+          //     {
+          //       required: true,
+          //       message: "请输入排序",
+          //       trigger: "blur",
+          //     },
+          //   ],
+          // },
         ],
       },
-      fileUrl: [],
-      images: {
-        isShow: false,
-        url: "",
-      },
+      data: [],
     };
   },
   computed: {
-    headers() {
-      return headers();
+    ...mapGetters(["permission"]),
+    permissionList() {
+      return {
+        // addBtn: this.vaildData(this.permission.indexcoupongoods_add, false),
+        // viewBtn: this.vaildData(this.permission.indexcoupongoods_view, false),
+        // delBtn: this.vaildData(this.permission.indexcoupongoods_delete, false),
+        // editBtn: this.vaildData(this.permission.indexcoupongoods_edit, false),
+      };
+    },
+    ids() {
+      let ids = [];
+      this.selectionList.forEach((ele) => {
+        ids.push(ele.id);
+      });
+      return ids.join(",");
     },
   },
-  mounted() {
-    this.fetchService();
+  activated() {
+    this.$refs.crud?.refreshTable();
   },
   methods: {
-    handlePictureCardPreview(file) {
-      this.images.url = file.url;
-      this.images.isShow = true;
+    onRefreshList() {
+      this.onLoad(this.page, this.params);
     },
-    onSuccessPhoto(res) {
-      this.sales.fileUrl.push(res.data.name);
+    handleAssign(row) {
+      this.$refs.teleAssignRef.open(String(row.id));
     },
-    handleRemove(file, fileList) {
-      this.sales.fileUrl = this.sales.fileUrl.filter((item) => {
-        console.log(item, file, fileList);
-        return item != (file.response ? file.response.data.name : file.name);
-      });
+    rowSave(row, done, loading) {
+      saveService(row).then(
+        () => {
+          done();
+          this.onLoad(this.page);
+          this.$message({
+            type: "success",
+            message: "操作成功!",
+          });
+        },
+        (error) => {
+          window.console.log(error);
+          loading();
+        }
+      );
     },
-    fileMustUpload(rule, value, callback) {
-      if (!this.sales.fileUrl.length) {
-        // 未上传文件
-        callback("请上传微信二维码图片");
+    rowUpdate(row, index, done, loading) {
+      let id = row?.id;
+      let contactName = row?.contactName;
+      let fileUrl = row?.fileUrl;
+
+      let editForm = { id, contactName, fileUrl };
+      saveService(editForm).then(
+        () => {
+          done();
+          this.onLoad(this.page);
+          this.$message({
+            type: "success",
+            message: "操作成功!",
+          });
+        },
+        (error) => {
+          window.console.log(error);
+          loading();
+        }
+      );
+    },
+    rowDel(row) {
+      this.$confirm("确定将选择数据删除?", {
+        confirmButtonText: "确定",
+        cancelButtonText: "取消",
+        type: "warning",
+      })
+        .then(() => {
+          return remove(row.id);
+        })
+        .then(() => {
+          this.onLoad(this.page);
+          this.$message({
+            type: "success",
+            message: "操作成功!",
+          });
+        });
+    },
+    handleDelete() {
+      if (this.selectionList.length === 0) {
+        this.$message.warning("请选择至少一条数据");
+        return;
       }
-      callback(); //不要忘记写这个callback
-    },
-    handleService() {
-      this.$refs.forms.validate((valid) => {
-        if (valid) {
-          let data = JSON.parse(JSON.stringify(this.sales));
-          data.fileUrl = data.fileUrl.join(",");
-          saveService(data).then(() => {
-            this.$message({
-              type: "success",
-              message: "操作成功!",
-            });
+      this.$confirm("确定将选择数据删除?", {
+        confirmButtonText: "确定",
+        cancelButtonText: "取消",
+        type: "warning",
+      })
+        .then(() => {
+          return remove(this.ids);
+        })
+        .then(() => {
+          this.onLoad(this.page);
+          this.$message({
+            type: "success",
+            message: "操作成功!",
           });
-        }
-      });
+          this.$refs.crud.toggleSelection();
+        });
     },
-    fetchService() {
-      getService().then((res) => {
-        this.sales.mobile = res.data.data.mobile;
-        this.sales.fileUrl = res.data.data.fileUrl.split(",");
-        this.fileUrl = [];
-        for (const photo of this.sales.fileUrl) {
-          this.fileUrl.push({
-            name: photo,
-            url: this.$store.state.common.cloudDomain + photo,
-          });
-        }
-        console.log(this.sales, "this.sales");
+    beforeOpen(done, type) {
+      if (["edit", "view"].includes(type)) {
+        getDetail(this.form.id).then((res) => {
+          this.form = res.data.data;
+        });
+      }
+      done();
+    },
+    searchReset() {
+      this.query = {};
+      this.onLoad(this.page);
+    },
+    searchChange(params, done) {
+      let trimParams = trimmedParams(params);
+      this.query = trimParams;
+      this.page.currentPage = 1;
+      this.onLoad(this.page, trimParams);
+      done();
+    },
+    selectionChange(list) {
+      this.selectionList = list;
+    },
+    selectionClear() {
+      this.selectionList = [];
+      this.$refs.crud.toggleSelection();
+    },
+    currentChange(currentPage) {
+      this.page.currentPage = currentPage;
+    },
+    sizeChange(pageSize) {
+      this.page.pageSize = pageSize;
+    },
+    onLoad(page, params = {}) {
+      // console.log("-------", params, this.query);
+      this.loading = true;
+      getList(
+        page.currentPage,
+        page.pageSize,
+        Object.assign(params, this.query)
+      ).then((res) => {
+        const data = res.data.data;
+        this.page.total = data.total;
+        this.data = data.records;
+        this.$nextTick(() => {
+          this.$refs.crud?.refreshTable();
+        });
+        this.loading = false;
+        this.selectionClear();
       });
     },
   },
 };
 </script>
 
-<style scoped="scoped" lang="scss">
-::v-deep .hide .el-upload--picture-card {
-  display: none !important;
-}
-</style>
+<style lang="scss" scoped></style>
