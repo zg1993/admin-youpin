@@ -30,12 +30,11 @@
           </div>
           <el-empty v-else description="未获取风控数据"></el-empty>
         </el-tab-pane>
-        <el-tab-pane :name="RiskType.BAIRONG">
+        <!-- <el-tab-pane :name="RiskType.BAIRONG">
           <span slot="label"><i class="el-icon-date"></i>百融</span>
           <div v-if="!isEmptyRiskInfo">
             <base-info :data="userInfo"></base-info>
             <detail-table-br :data="riskInfoBaiRongData"></detail-table-br>
-            <!-- <detail-bai-rong :data="riskInfoBaiRongData"></detail-bai-rong> -->
           </div>
           <el-empty v-else description="未获取风控数据"></el-empty>
         </el-tab-pane>
@@ -52,7 +51,7 @@
             <xuanbei-risk :data="xuanBeiLeaseData"></xuanbei-risk>
           </div>
           <el-empty v-else description="未获取风控数据"></el-empty>
-        </el-tab-pane>
+        </el-tab-pane> -->
       </el-tabs>
     </div>
   </el-dialog>
