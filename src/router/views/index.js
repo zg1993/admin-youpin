@@ -18,6 +18,22 @@ export default [
     ],
   },
   {
+    path: "/client",
+    component: Layout,
+    redirect: "/client/client",
+    children: [
+      {
+        path: "client",
+        name: "用户列表",
+        meta: {
+          i18n: "dashboard",
+        },
+        component: () =>
+          import(/* webpackChunkName: "views" */ "@/views/client/client.vue"),
+      },
+    ],
+  },
+  {
     path: "/test",
     component: Layout,
     redirect: "/test/index",
