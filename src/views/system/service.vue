@@ -36,10 +36,6 @@
         }}</span>
       </template>
     </avue-crud>
-    <!-- <tele-assign-dlg
-      ref="teleAssignRef"
-      @refresh-list="onRefreshList"
-    ></tele-assign-dlg> -->
   </basic-container>
 </template>
 
@@ -48,8 +44,6 @@ import {
   getServiceList as getList,
   getService as getDetail,
   saveService,
-  // add,
-  // update,
   deleteService as remove,
 } from "@/api/system/service";
 import { mapGetters } from "vuex";

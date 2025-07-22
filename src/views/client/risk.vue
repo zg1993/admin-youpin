@@ -20,18 +20,9 @@
         <el-button type="text" size="small" @click="handleDetail(row)"
           >风控详情
         </el-button>
-        <!-- <span v-copy="row?.reportUrl" style="color: #409eff; margin-left: 10px"
-          >复制报告链接</span
-        > -->
-        <!-- <el-button type="text" size="small" @click="handleCopy"
-          >复制报告链接
-        </el-button> -->
       </template>
     </avue-crud>
-    <!-- <tele-assign-dlg
-      ref="teleAssignRef"
-      @refresh-list="onRefreshList"
-    ></tele-assign-dlg> -->
+
     <risk-dialog ref="riskDialogRef"></risk-dialog>
   </basic-container>
 </template>
@@ -39,7 +30,7 @@
 <script>
 import { getList } from "@/api/client/risk";
 import { mapGetters } from "vuex";
-import { formatMoney, trimmedParams } from "@/util/util";
+import { trimmedParams } from "@/util/util";
 import riskDialog from "@/views/order/modules/riskDialog.vue";
 import { strictChinaMobileRegex, idCardPattern } from "@/const/regexValidate";
 
@@ -77,16 +68,6 @@ export default {
         selection: false,
 
         column: [
-          // { label: "报告编号", prop: "account", minWidth: 100 },
-          // { label: "账号", prop: "account", minWidth: 100 },
-          // { label: "产品类型", prop: "subject", minWidth: 120 },
-          // {
-          //   label: "邮件ID",
-          //   prop: "mailId",
-          //   minWidth: 100,
-          //   overHidden: true,
-          //   showOverflowTooltip: true,
-          // },
           {
             label: "风控类型",
             prop: "type",
@@ -105,56 +86,6 @@ export default {
           { label: "姓名", prop: "name", search: true, minWidth: 80 },
           { label: "手机号", prop: "phone", search: true, minWidth: 120 },
           { label: "身份证", prop: "idCard", search: true, minWidth: 120 },
-
-          // {
-          //   label: "报告类型",
-          //   prop: "type",
-          //   minWidth: 100,
-          //   formatter: ({ type }) => (type == "WECHAT" ? "微信" : "支付宝"),
-          // },
-          // { label: "邮件格式", prop: "thestartaiFrom", minWidth: 140 },
-          // { label: "发送邮箱", prop: "receiver", minWidth: 120 },
-          // { label: "发送时间", prop: "sendTime", minWidth: 120 },
-
-          // {
-          //   label: "申请凭证",
-          //   prop: "extendField1",
-          //   minWidth: 120,
-          //   type: "img",
-          //   fileType: "img",
-          //   propsHttp: {
-          //     home: this.$store.state.common.cloudDomain,
-          //   },
-          // },
-          // {
-          //   label: "页面名称",
-
-          //   prop: "tabType",
-
-          //   addDisplay: true,
-          //   editDisplay: true,
-          //   hide: true,
-          //   search: true,
-          //   rules: [
-          //     {
-          //       required: true,
-          //       message: "请选择页面名称",
-          //       trigger: "blur",
-          //     },
-          //   ],
-          // },
-
-          // {
-          //   label: "排序",
-          //   prop: "sort",
-          //   rules: [
-          //     {
-          //       required: true,
-          //       message: "请输入排序",
-          //       trigger: "blur",
-          //     },
-          //   ],
-          // },
         ],
       },
       data: [],
