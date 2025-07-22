@@ -87,9 +87,25 @@ export default {
           //   overHidden: true,
           //   showOverflowTooltip: true,
           // },
+          {
+            label: "风控类型",
+            prop: "type",
+            search: true,
+            hide: true,
+            type: "select",
+            multiple: true,
+            dicData: [
+              { label: "新颜", value: 0 },
+              { label: "法院", value: 1 },
+              { label: "三要素", value: 2 },
+              { label: "在网时长", value: 3 },
+            ],
+            minWidth: 80,
+          },
           { label: "姓名", prop: "name", search: true, minWidth: 80 },
           { label: "手机号", prop: "phone", search: true, minWidth: 120 },
           { label: "身份证", prop: "idCard", search: true, minWidth: 120 },
+
           // {
           //   label: "报告类型",
           //   prop: "type",
@@ -219,6 +235,7 @@ export default {
       // console.log("----res: ", res);
       done();
       if (res) {
+        trimParams.type = trimParams.type.join();
         this.onLoad(this.page, trimParams);
       }
     },

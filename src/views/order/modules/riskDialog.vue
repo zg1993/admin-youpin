@@ -19,10 +19,10 @@
           <span slot="label"><i class="el-icon-date"></i>新颜</span>
           <div v-if="!isEmptyRiskInfo">
             <base-info :data="userInfo"></base-info>
-            <operator-info :data="this.operatorInfoData"></operator-info>
+            <!-- <operator-info :data="this.operatorInfoData"></operator-info>
             <personal-info-court
               :courtData="personalInfoCourtData"
-            ></personal-info-court>
+            ></personal-info-court> -->
             <radar-display
               :data="this.riskInfoData"
               :update-time="updateTime"
@@ -30,6 +30,31 @@
           </div>
           <el-empty v-else description="未获取风控数据"></el-empty>
         </el-tab-pane>
+
+        <el-tab-pane name="1">
+          <span slot="label"><i class="el-icon-date"></i>法院</span>
+          <div v-if="!isEmptyRiskInfo">
+            <personal-info-court
+              :courtData="personalInfoCourtData"
+            ></personal-info-court>
+          </div>
+          <el-empty v-else description="未获取风控数据"></el-empty>
+        </el-tab-pane>
+        <el-tab-pane name="2">
+          <span slot="label"><i class="el-icon-date"></i>三要素</span>
+          <div v-if="!isEmptyRiskInfo">
+            <operator-info :data="this.operatorInfoData"></operator-info>
+          </div>
+          <el-empty v-else description="未获取风控数据"></el-empty>
+        </el-tab-pane>
+        <el-tab-pane name="3">
+          <span slot="label"><i class="el-icon-date"></i>在网时长</span>
+          <div v-if="!isEmptyRiskInfo">
+            <online-info :data="this.onlineDurationData"></online-info>
+          </div>
+          <el-empty v-else description="未获取风控数据"></el-empty>
+        </el-tab-pane>
+
         <!-- <el-tab-pane :name="RiskType.BAIRONG">
           <span slot="label"><i class="el-icon-date"></i>百融</span>
           <div v-if="!isEmptyRiskInfo">
@@ -68,12 +93,14 @@ import radarDisplay from "../radarDisplay.vue";
 import baseInfo from "./baseInfo.vue";
 import dafuRisk from "./dafuRisk.vue";
 import xuanbeiRisk from "./xuanbeiRisk.vue";
+import onlineInfo from "./onlineInfo.vue";
 
 export default {
   props: {
     data: { type: Object, default: () => ({}) },
   },
   components: {
+    onlineInfo,
     xuanbeiRisk,
     dafuRisk,
     detailTableBr,
@@ -144,9 +171,19 @@ export default {
 
         // console.log("riskinfo: ", riskInfo);
         //在网时长 onlineDurationJson
+        // if (resData.onlineDurationJson) {
+        //   const onlineDuration = this.jsonToObj(resData.onlineDurationJson);
+        //   this.onlineDurationData = onlineDuration.data;
+        // } else {
+        //   console.log("在网时长 json为空!");
+        //   this.onlineDurationData = {};
+        // }
+
+        //在网时长
         if (resData.onlineDurationJson) {
-          const onlineDuration = this.jsonToObj(resData.onlineDurationJson);
-          this.onlineDurationData = onlineDuration.data;
+          const operatorRes = this.jsonToObj(resData.onlineDurationJson);
+          this.onlineDurationData = operatorRes.data;
+          console.log("在网时长", this.onlineDurationData);
         } else {
           console.log("在网时长 json为空!");
           this.onlineDurationData = {};
@@ -261,7 +298,8 @@ export default {
     onLoad(isNew = false) {
       this.loading = true;
       this.time = new Date().getTime();
-      let params = { isNew, id: this.clientId, riskType: this.activeTab };
+      // let params = { isNew, id: this.clientId, riskType: this.activeTab };
+      let params = { isNew, id: this.clientId, riskType: RiskType.XINYAN };
       if (isNew) {
         console.log("获取最新的风控信息参数：", params);
         // return;
@@ -312,6 +350,7 @@ export default {
 
   ::v-deep .el-tabs__content {
     margin-top: 20px;
+    min-height: 360px;
   }
 }
 .updateBtn {
