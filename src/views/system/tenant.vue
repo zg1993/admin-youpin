@@ -159,6 +159,9 @@ export default {
       return ids.join(",");
     },
   },
+  activated() {
+    this.$refs.crud?.refreshTable();
+  },
   methods: {
     rowSave(row, done, loading) {
       add(row).then(
