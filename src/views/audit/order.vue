@@ -109,7 +109,7 @@ export default {
             fixed: true,
           },
           { label: "客户手机号", prop: "phone", search: true, minWidth: 120 },
-          { label: "身份证号", prop: "idCard", search: true, minWidth: 150 },
+          { label: "身份证号", prop: "idCard", search: false, minWidth: 150 },
           {
             label: "性别",
             prop: "sex",

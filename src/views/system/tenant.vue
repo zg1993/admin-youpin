@@ -65,7 +65,7 @@ export default {
         viewBtn: true,
         column: [
           {
-            label: "资方ID",
+            label: "租户ID",
             prop: "tenantId",
             search: true,
             addDisplay: false,
@@ -74,13 +74,13 @@ export default {
             rules: [
               {
                 required: true,
-                message: "请输入资方ID",
+                message: "请输入租户ID",
                 trigger: "blur",
               },
             ],
           },
           {
-            label: "资方名称",
+            label: "租户名称",
             prop: "tenantName",
             search: true,
             span: 24,
@@ -107,7 +107,7 @@ export default {
             ],
           },
           {
-            label: "资方法人",
+            label: "租户法人",
             prop: "linkman",
             search: true,
             span: 24,

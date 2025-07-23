@@ -6,7 +6,7 @@ export default {
   indexTitle: process.env.VUE_APP_TITLE + "管理系统",
   clientId: "saber", // 客户端id
   clientSecret: "saber_secret", // 客户端密钥
-  tenantMode: true, // 是否开启资方模式
+  tenantMode: true, // 是否开启租户模式
   captchaMode: true, // 是否开启验证码模式
   logo: "S",
   key: "saber", //配置主键,目前用于存储

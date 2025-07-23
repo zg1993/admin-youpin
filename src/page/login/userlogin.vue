@@ -97,7 +97,7 @@ export default {
       tenantMode: website.tenantMode,
       captchaMode: website.captchaMode,
       loginForm: {
-        //资方ID
+        //租户ID
         tenantId: "",
         //用户名
         username: "",
@@ -115,7 +115,7 @@ export default {
       },
       loginRules: {
         tenantId: [
-          { required: false, message: "请输入资方ID", trigger: "blur" },
+          { required: false, message: "请输入租户ID", trigger: "blur" },
         ],
         username: [
           { required: true, message: "请输入用户名", trigger: "blur" },

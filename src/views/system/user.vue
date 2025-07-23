@@ -217,7 +217,7 @@ export default {
             span: website.tenantMode ? 12 : 24,
           },
           {
-            label: "所属资方",
+            label: "所属租户",
             minWidth: 100,
             prop: "tenantId",
             type: "tree",
@@ -234,7 +234,7 @@ export default {
             rules: [
               {
                 required: true,
-                message: "请输入所属资方",
+                message: "请输入所属租户",
                 trigger: "click",
               },
             ],

@@ -213,7 +213,7 @@ export default {
             overHidden: true,
           },
           {
-            label: "所属资方",
+            label: "所属租户",
             prop: "tenantId",
             type: "tree",
             dicUrl: "/api/blade-system/tenant/select",
@@ -231,7 +231,7 @@ export default {
             rules: [
               {
                 required: true,
-                message: "请输入所属资方",
+                message: "请输入所属租户",
                 trigger: "click",
               },
             ],
