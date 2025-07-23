@@ -11,6 +11,37 @@ export const getList = (current, size, params) => {
     },
   });
 };
+// 优品花订单列表
+export const getListYph = (current, size, params) => {
+  return request({
+    url: "/api/blade-order/order/page",
+    method: "get",
+    params: {
+      ...params,
+      current,
+      size,
+    },
+  });
+};
+export const getListApproval = (current, size, params) => {
+  return request({
+    url: "/api/blade-order/order/waitingExamine/list",
+    method: "get",
+    params: {
+      ...params,
+      current,
+      size,
+    },
+  });
+};
+
+export const approvalOrder = (data) => {
+  return request({
+    url: "/api/blade-order/order/audit",
+    method: "post",
+    data,
+  });
+};
 
 export const getDetail = (id) => {
   return request({

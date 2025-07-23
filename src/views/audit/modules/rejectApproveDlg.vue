@@ -16,13 +16,13 @@
         label-width="120px"
         label-suffix="："
       >
-        <el-form-item label="备注" prop="reason">
+        <el-form-item label="驳回原因" prop="note">
           <el-col :span="18">
             <el-input
               type="textarea"
               :autosize="{ minRows: 4, maxRows: 10 }"
-              v-model="formData.reason"
-              placeholder="请输入备注"
+              v-model="formData.note"
+              placeholder="请输入驳回原因"
             ></el-input>
           </el-col>
         </el-form-item>
@@ -37,10 +37,15 @@
   </div>
 </template>
 <script>
-import { approveBillRecord } from "@/api/bill.js";
+// import { approveBillRecord } from "@/api/bill.js";
+import { approvalOrder } from "@/api/order/order";
 export default {
   name: "rejectApproveDlg",
   props: {
+    type: {
+      type: String,
+      default: "approval",
+    },
     data: {
       type: Array,
       default: () => [],
@@ -54,15 +59,14 @@ export default {
     return {
       orderNo: "",
       rules: {
-        reason: [{ required: true, message: "备注不能为空" }],
+        note: [{ required: true, message: "驳回原因为空" }],
       },
       loading: false,
       dialogVisible: false,
       formData: {
-        applyId: "",
-        approvedType: "",
-        reason: "",
-        approvalResult: "",
+        orderId: "",
+        auditStatus: 2, // 拒绝
+        note: "",
       },
     };
   },
@@ -71,8 +75,9 @@ export default {
     async submitData() {
       try {
         console.log("on submit", this.formData);
+        // return;
         this.loading = true;
-        const res = await approveBillRecord(this.formData);
+        const res = await approvalOrder(this.formData);
         if (res.data?.code == 200) {
           this.$message({ type: "success", message: res.data?.msg });
           this.$emit("refresh-list");
@@ -107,8 +112,8 @@ export default {
         }
       });
     },
-    open(applyId, approvedType, approvalResult) {
-      Object.assign(this.formData, { applyId, approvedType, approvalResult });
+    open(orderId, auditStatus) {
+      Object.assign(this.formData, { orderId, auditStatus });
       this.dialogVisible = true;
     },
     handleClose(done) {
