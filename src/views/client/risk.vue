@@ -66,20 +66,22 @@ export default {
         index: true,
         viewBtn: true,
         selection: false,
-
+        searchBtnText: "风控查询",
+        searchBtnIcon: "el-icon-user",
         column: [
           {
-            label: "风控类型",
-            prop: "type",
+            label: "风控类型(多选)",
+            searchLabelWidth: 120,
+            prop: "riskQueryFactor",
             search: true,
             hide: true,
             type: "select",
             multiple: true,
             dicData: [
-              { label: "新颜", value: 0 },
-              { label: "法院", value: 1 },
-              { label: "三要素", value: 2 },
-              { label: "在网时长", value: 3 },
+              { label: "新颜", value: "xb" },
+              { label: "法院", value: "fy" },
+              { label: "三要素", value: "yys" },
+              { label: "在网时长", value: "online" },
             ],
             minWidth: 80,
           },
@@ -134,6 +136,22 @@ export default {
     validateRegex(params) {
       // phone
       // idCard
+      if (!params.name) {
+        this.$message.warning({ message: "请输入姓名！" });
+        return false;
+      }
+      if (!params.phone) {
+        this.$message.warning({ message: "请输入手机号！" });
+        return false;
+      }
+      if (!params.idCard) {
+        this.$message.warning({ message: "请输入身份证号！" });
+        return false;
+      }
+      if (!params.riskQueryFactor) {
+        this.$message.warning({ message: "请选择分控类型！" });
+        return false;
+      }
       if (!strictChinaMobileRegex.test(params.phone)) {
         this.$message.warning({ message: "请输入正确的手机号！" });
         return false;
@@ -166,7 +184,7 @@ export default {
       // console.log("----res: ", res);
       done();
       if (res) {
-        trimParams.type = trimParams.type.join();
+        trimParams.riskQueryFactor = trimParams?.riskQueryFactor.join();
         this.onLoad(this.page, trimParams);
       }
     },
