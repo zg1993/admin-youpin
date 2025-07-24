@@ -88,11 +88,11 @@ import { getUserRiskDetail } from "@/api/order/clientrisk";
 import operatorInfo from "../operatorInfo.vue";
 import personalInfoCourt from "../personalInfoCourt.vue";
 // import detailBaiRong from "./detailBaiRong.vue";
-import detailTableBr from "./detailTableBr.vue";
+// import detailTableBr from "./detailTableBr.vue";
 import radarDisplay from "../radarDisplay.vue";
 import baseInfo from "./baseInfo.vue";
-import dafuRisk from "./dafuRisk.vue";
-import xuanbeiRisk from "./xuanbeiRisk.vue";
+// import dafuRisk from "./dafuRisk.vue";
+// import xuanbeiRisk from "./xuanbeiRisk.vue";
 import onlineInfo from "./onlineInfo.vue";
 
 export default {
@@ -101,9 +101,9 @@ export default {
   },
   components: {
     onlineInfo,
-    xuanbeiRisk,
-    dafuRisk,
-    detailTableBr,
+    // xuanbeiRisk,
+    // dafuRisk,
+    // detailTableBr,
     baseInfo,
     operatorInfo,
     personalInfoCourt,

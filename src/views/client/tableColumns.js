@@ -170,6 +170,17 @@ export const userColumn = [
         minWidth: 80,
         prop: "overdueRecord",
         bind: "clientExtendInfo.overdueRecord",
+        type: "select",
+        dicData: [
+          {
+            label: "否",
+            value: "0",
+          },
+          {
+            label: "是",
+            value: "1",
+          },
+        ],
       },
     ],
   },
