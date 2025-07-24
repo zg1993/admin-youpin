@@ -164,9 +164,9 @@ export default {
             .then(() => {
               console.log("登录成功2", this.tagWel.value);
               // router.push({ path: this.tagWel.value });
-              // router.push({ path: this.tagWel.value });
-              router.push({ path: "/client" });
-              // this.$router.push({path: this.tagWel.value});
+              // this.$router.push({ path: this.tagWel.value });
+              this.$router.push({ path: "/client/client" });
+
               loading.close();
             })
             .catch(() => {

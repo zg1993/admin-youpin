@@ -21,6 +21,7 @@ export default [
     path: "/client",
     component: Layout,
     redirect: "/client/client",
+    name: "用户列表",
     children: [
       {
         path: "client",
@@ -45,7 +46,9 @@ export default [
           i18n: "test",
         },
         component: () =>
-          import(/* webpackChunkName: "views" */ "@/views/system/menu.vue"),
+          import(
+            /* webpackChunkName: "views" */ "@/views/audit/approvalList.vue"
+          ),
         // component: () =>
         // import(/* webpackChunkName: "views" */ "@/views/system/menu.vue"),
       },

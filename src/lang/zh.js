@@ -49,7 +49,7 @@ export default {
   route: {
     info: "个人信息",
     website: "bladex官网",
-    dashboard: "首页",
+    dashboard: "用户列表",
     tags: "标签",
     store: "本地存储",
     api: "全局函数",
@@ -84,7 +84,7 @@ export default {
   navbar: {
     logOut: "退出登录",
     userinfo: "个人信息",
-    dashboard: "首页",
+    dashboard: "用户列表",
     lock: "锁屏",
     bug: "没有错误日志",
     bugs: "条错误日志",
