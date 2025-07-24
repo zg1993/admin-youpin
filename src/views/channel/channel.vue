@@ -441,10 +441,10 @@ export default {
     ...mapGetters(["userInfo", "permission"]),
     permissionList() {
       return {
-        addBtn: this.vaildData(this.permission.user_add, false),
-        viewBtn: this.vaildData(this.permission.user_view, false),
-        delBtn: this.vaildData(this.permission.user_delete, false),
-        editBtn: this.vaildData(this.permission.user_edit, false),
+        addBtn: this.vaildData(this.permission.channel_add, false),
+        viewBtn: this.vaildData(this.permission.channel_view, false),
+        delBtn: this.vaildData(this.permission.channel_delete, false),
+        editBtn: this.vaildData(this.permission.channel_edit, false),
       };
     },
     ids() {
