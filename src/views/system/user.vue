@@ -35,7 +35,7 @@
           type="info"
           size="small"
           plain
-          v-if="userInfo.authority.includes('administrator')"
+          v-permission="['user_role']"
           icon="el-icon-user"
           @click="handleGrant"
           >角色配置

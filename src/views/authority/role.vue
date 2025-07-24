@@ -22,17 +22,14 @@
           type="danger"
           size="small"
           icon="el-icon-delete"
-          v-if="
-            userInfo.authority.includes('administrator') &&
-            permission.role_delete
-          "
+          v-if="permission.role_delete"
           plain
           @click="handleDelete"
           >删 除
         </el-button>
         <el-button
           size="small"
-          v-if="userInfo.authority.includes('administrator')"
+          v-permission="['role_edit']"
           icon="el-icon-key"
           @click="handleRole"
           plain
@@ -129,11 +126,11 @@ export default {
         tree: true,
         border: true,
         index: true,
-        editBtn: this.users().authority.includes("administrator")
-          ? true
-          : false,
-        delBtn: this.users().authority.includes("administrator") ? true : false,
-        addBtn: this.users().authority.includes("administrator") ? true : false,
+        // editBtn: this.users().authority.includes("administrator")
+        //   ? true
+        //   : false,
+        // delBtn: this.users().authority.includes("administrator") ? true : false,
+        // addBtn: this.users().authority.includes("administrator") ? true : false,
         selection: true,
         viewBtn: true,
         column: [
