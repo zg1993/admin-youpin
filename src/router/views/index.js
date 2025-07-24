@@ -68,6 +68,15 @@ export default [
         component: () =>
           import(/* webpackChunkName: "views" */ "@/views/user/info"),
       },
+      {
+        path: "modifyPwd",
+        name: "修改密码",
+        meta: {
+          i18n: "modifyPwd",
+        },
+        component: () =>
+          import(/* webpackChunkName: "views" */ "@/views/user/modifyPwd.vue"),
+      },
     ],
   },
 ];

@@ -127,6 +127,19 @@
         </template>
       </avue-form>
     </el-dialog>
+    <el-dialog
+      title="提示"
+      append-to-body
+      :visible.sync="showPwd"
+      width="555px"
+    >
+      <div>
+        新密码重置为：
+        <span v-copy="resetPwdText" style="color: #409eff">{{
+          resetPwdText
+        }}</span>
+      </div>
+    </el-dialog>
   </basic-container>
 </template>
 
@@ -168,6 +181,8 @@ export default {
       }
     };
     return {
+      showPwd: false,
+      resetPwdText: "",
       form: {},
       search: {},
       ip: null,
@@ -631,7 +646,7 @@ export default {
         this.$message.warning("请选择至少一条数据");
         return;
       }
-      this.$confirm("确定将选择账号密码重置为123456?", {
+      this.$confirm("确定将选择账号密码重置?", {
         confirmButtonText: "确定",
         cancelButtonText: "取消",
         type: "warning",
@@ -639,12 +654,15 @@ export default {
         .then(() => {
           return resetPassword(this.ids);
         })
-        .then(() => {
+        .then((res) => {
+          // console.log("res :", res);
+          this.resetPwdText = res.data?.data;
           this.$message({
             type: "success",
             message: "操作成功!",
           });
           this.$refs.crud.toggleSelection();
+          this.showPwd = true;
         });
     },
     handleGrant() {

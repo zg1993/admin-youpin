@@ -106,6 +106,11 @@
               $t("navbar.userinfo")
             }}</router-link>
           </el-dropdown-item>
+          <el-dropdown-item>
+            <router-link :to="{ path: '/info/modifyPwd' }">{{
+              $t("navbar.modifyPassword")
+            }}</router-link>
+          </el-dropdown-item>
           <el-dropdown-item @click.native="logout" divided>{{
             $t("navbar.logOut")
           }}</el-dropdown-item>
@@ -126,7 +131,7 @@ import topColor from "./top-color";
 // import topLang from "./top-lang";
 import { updatework, getUser } from "@/api/system/user";
 import { getLastOrderExamine } from "@/api/order/ordermessage";
-// import notifyBell from "./modules/notifyBell.vue";
+import notifyBell from "./modules/notifyBell.vue";
 let timer = null;
 export default {
   components: {
@@ -136,7 +141,7 @@ export default {
     topTheme,
     topLogs,
     topColor,
-    // notifyBell,
+    notifyBell,
     // topLang,
   },
   name: "topOperator",
