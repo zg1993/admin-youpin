@@ -15,7 +15,7 @@
 
     <div v-loading="loading" class="my-custom-spinner">
       <el-tabs type="card" v-model="activeTab">
-        <el-tab-pane v-if="risk('buer')" :name="RiskType.XINYAN">
+        <el-tab-pane v-if="risk('buer')" name="xb">
           <span slot="label"><i class="el-icon-date"></i>新颜</span>
           <div v-if="!isEmptyRiskInfo">
             <base-info :data="userInfo"></base-info>
@@ -31,7 +31,7 @@
           <el-empty v-else description="未获取风控数据"></el-empty>
         </el-tab-pane>
 
-        <el-tab-pane name="1">
+        <el-tab-pane name="fy">
           <span slot="label"><i class="el-icon-date"></i>法院</span>
           <div v-if="!isEmptyRiskInfo">
             <personal-info-court
@@ -40,14 +40,14 @@
           </div>
           <el-empty v-else description="未获取风控数据"></el-empty>
         </el-tab-pane>
-        <el-tab-pane name="2">
+        <el-tab-pane name="yys">
           <span slot="label"><i class="el-icon-date"></i>三要素</span>
           <div v-if="!isEmptyRiskInfo">
             <operator-info :data="this.operatorInfoData"></operator-info>
           </div>
           <el-empty v-else description="未获取风控数据"></el-empty>
         </el-tab-pane>
-        <el-tab-pane name="3">
+        <el-tab-pane name="online">
           <span slot="label"><i class="el-icon-date"></i>在网时长</span>
           <div v-if="!isEmptyRiskInfo">
             <online-info :data="this.onlineDurationData"></online-info>
@@ -126,8 +126,7 @@ export default {
       clientId: "",
       isEmptyRiskInfo: false,
       loading: true,
-      activeTab: RiskType.XINYAN,
-      // activeTab: RiskType.BAIRONG,
+      activeTab: "xb",
       formData: {},
       title: "风控报告",
       DataTypeCourt,
@@ -193,6 +192,7 @@ export default {
         if (resData.operatorInfoJson) {
           const operatorRes = this.jsonToObj(resData.operatorInfoJson);
           this.operatorInfoData = operatorRes.data;
+          console.log("----", this.operatorInfoData);
         } else {
           console.log("运营商三要素 json为空!");
           this.operatorInfoData = {};
@@ -243,7 +243,11 @@ export default {
             OperatorResultDict[this.operatorInfoData.result] || "--";
           this.operatorInfoData.operator =
             OperatorTypeDict[this.onlineDurationData?.TelPeriodXh?.operation];
-          // console.log("this", this.operatorInfoData, this.onlineDurationData);
+          console.log(
+            "this siNew",
+            this.operatorInfoData,
+            this.onlineDurationData
+          );
 
           let final_decision =
             this.personalInfoCourtData?.Rule?.result?.final_decision;
@@ -298,8 +302,10 @@ export default {
     onLoad(isNew = false) {
       this.loading = true;
       this.time = new Date().getTime();
+      console.log("this.activate tab: ", this.activeTab);
+      // return;
       // let params = { isNew, id: this.clientId, riskType: this.activeTab };
-      let params = { isNew, id: this.clientId, riskType: RiskType.XINYAN };
+      let params = { isNew, id: this.clientId, riskType: this.activeTab };
       if (isNew) {
         console.log("获取最新的风控信息参数：", params);
         // return;
@@ -327,8 +333,7 @@ export default {
       this.visible = true;
     },
     handleClose(done) {
-      this.activeTab = this.RiskType.XINYAN;
-      // this.activeTab = this.RiskType.BAIRONG;
+      this.activeTab = "xb";
       // this.formData = {};
       done();
     },
