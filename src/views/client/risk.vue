@@ -1,5 +1,8 @@
 <template>
   <basic-container>
+    <div class="tip">
+      提示：单独输入姓名、手机号、身份证查询已存在的用户，需要查询新用户的风控请保证全部信息填写完整！
+    </div>
     <avue-crud
       :option="option"
       :table-loading="loading"
@@ -225,4 +228,11 @@ export default {
 };
 </script>
 
-<style lang="scss" scoped></style>
+<style lang="scss" scoped>
+.tip {
+  color: #999;
+  font-size: 14px;
+  margin: 8px 0 12px;
+  margin-left: 12px;
+}
+</style>
