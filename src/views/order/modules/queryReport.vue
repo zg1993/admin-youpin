@@ -48,33 +48,45 @@ export default {
   },
   mounted() {},
   methods: {
+    reset() {
+      this.total = 0;
+      this.arr = [];
+      this.queryFrequencyList = [];
+    },
     initData() {
-      this.total = this.data.apply_report_detail["A22160006"];
-      this.queryFrequencyList = [
-        { text: "最近一个月", num: this.data.apply_report_detail["A22160008"] },
-        {
-          text: "最近三个月",
-          num: this.data.apply_report_detail["A22160009"],
-        },
-        {
-          text: "最近六个月",
-          num: this.data.apply_report_detail["A22160010"],
-        },
-      ];
-      this.arr = [
-        {
-          text: "查询机构数",
-          num: this.data.apply_report_detail["A22160003"] + "家",
-        },
-        {
-          text: "查询消费金融类机构费",
-          num: this.data.apply_report_detail["A22160004"] + "次",
-        },
-        {
-          text: "查询网贷类机构数",
-          num: this.data.apply_report_detail["A22160005"] + "家",
-        },
-      ];
+      if (this.data?.apply_report_detail) {
+        this.total = this.data.apply_report_detail["A22160006"];
+        this.queryFrequencyList = [
+          {
+            text: "最近一个月",
+            num: this.data.apply_report_detail["A22160008"],
+          },
+          {
+            text: "最近三个月",
+            num: this.data.apply_report_detail["A22160009"],
+          },
+          {
+            text: "最近六个月",
+            num: this.data.apply_report_detail["A22160010"],
+          },
+        ];
+        this.arr = [
+          {
+            text: "查询机构数",
+            num: this.data.apply_report_detail["A22160003"] + "家",
+          },
+          {
+            text: "查询消费金融类机构费",
+            num: this.data.apply_report_detail["A22160004"] + "次",
+          },
+          {
+            text: "查询网贷类机构数",
+            num: this.data.apply_report_detail["A22160005"] + "家",
+          },
+        ];
+      } else {
+        this.reset();
+      }
     },
   },
   watch: {
@@ -83,6 +95,8 @@ export default {
       handler(newVal) {
         if (Object.keys(newVal).length) {
           this.initData();
+        } else {
+          this.reset();
         }
       },
     },

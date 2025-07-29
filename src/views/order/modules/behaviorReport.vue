@@ -78,6 +78,9 @@ export default {
   },
   mounted() {},
   methods: {
+    reset() {
+      this.tableData = [];
+    },
     tableRowClassName({ row, rowIndex }) {
       // console.log("rowIndex: ", rowIndex);
       if (3 == rowIndex || 4 == rowIndex) {
@@ -101,6 +104,8 @@ export default {
           arr.push(cell);
         }
         this.tableData = arr;
+      } else {
+        this.reset();
       }
     },
   },
@@ -111,7 +116,7 @@ export default {
         if (Object.keys(newVal).length) {
           this.initData();
         } else {
-          this.tableData = [];
+          this.reset();
         }
       },
     },

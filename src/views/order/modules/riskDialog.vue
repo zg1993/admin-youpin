@@ -162,12 +162,18 @@ export default {
         this.updateTime = resData?.updateTime || "";
         if (resData.respData) {
           const riskRes = this.jsonToObj(resData.respData);
-          this.riskInfoData = riskRes.data;
+          // console.log("riskRes: ", riskRes);
+          if (riskRes?.data) {
+            this.riskInfoData = riskRes.data;
+          } else {
+            console.log("全景雷达报告 为null!");
+            this.riskInfoData = {};
+          }
         } else {
           console.log("全景雷达报告 json为空!");
           this.riskInfoData = {};
         }
-
+        // console.log("---------: ", this.riskInfoData);
         // console.log("riskinfo: ", riskInfo);
         //在网时长 onlineDurationJson
         // if (resData.onlineDurationJson) {

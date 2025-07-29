@@ -54,6 +54,9 @@ export default {
   },
   mounted() {},
   methods: {
+    reset() {
+      this.arr = [];
+    },
     initData() {
       let arr = [];
       for (let item of this.keyList) {
@@ -79,10 +82,10 @@ export default {
     data: {
       immediate: true,
       handler(newVal) {
-        if (Object.keys(newVal).length) {
+        if (newVal?.behavior_report_detail) {
           this.initData();
         } else {
-          this.arr = [];
+          this.reset();
         }
       },
     },

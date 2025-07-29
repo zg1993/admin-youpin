@@ -93,6 +93,9 @@ export default {
     // console.log("progress radar mounted: ", this.data);
   },
   methods: {
+    reset() {
+      this.processList = [];
+    },
     initPorcessList() {
       if (this.data.apply_report_detail || this.data.behavior_report_detail) {
         this.processList = [
@@ -110,7 +113,7 @@ export default {
             title: "申请准⼊置信度：50-100分",
             handlePct: (s) => s,
             foramtPct: this.data.apply_report_detail
-              ? this.formatScoreThousand
+              ? this.formatScore
               : this.formatScoreEmpty,
             score: this.data.apply_report_detail
               ? this.data.apply_report_detail["A22160002"]
@@ -130,13 +133,15 @@ export default {
             title: "贷款⾏为置信度：1-100分",
             handlePct: (s) => s,
             foramtPct: this.data.behavior_report_detail
-              ? this.formatScoreThousand
+              ? this.formatScore
               : this.formatScoreEmpty,
             score: this.data.behavior_report_detail
               ? this.data.behavior_report_detail["B22170051"]
               : 0,
           },
         ];
+      } else {
+        this.reset();
       }
     },
     handlePctThousand(score) {
@@ -159,6 +164,8 @@ export default {
         // console.log("watch progressRadar: ", newVal);
         if (Object.keys(newVal).length) {
           this.initPorcessList();
+        } else {
+          this.reset();
         }
       },
     },
