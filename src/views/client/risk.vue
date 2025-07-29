@@ -180,11 +180,14 @@ export default {
         this.query.sendEndTime = this.query.selectTimeRange[1];
         delete this.query.selectTimeRange;
       }
-      let res = this.validateRegex(trimParams);
+      // let res = this.validateRegex(trimParams);
+      let res = true;
       // console.log("----res: ", res);
       done();
       if (res) {
-        trimParams.riskQueryFactor = trimParams?.riskQueryFactor.join();
+        if (trimParams?.riskQueryFactor && trimParams?.riskQueryFactor.length) {
+          trimParams.riskQueryFactor = trimParams?.riskQueryFactor.join();
+        }
         this.onLoad(this.page, trimParams);
       }
     },
