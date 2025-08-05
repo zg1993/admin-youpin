@@ -21,7 +21,7 @@ export default [
     path: "/client",
     component: Layout,
     redirect: "/client/client",
-    name: "用户列表",
+    // name: "用户列表",
     children: [
       {
         path: "client",

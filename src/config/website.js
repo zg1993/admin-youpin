@@ -17,8 +17,8 @@ export default {
   //配置首页不可关闭
   isFirstPage: false,
   fistPage: {
-    label: "用户列表",
-    value: "/client/client",
+    label: "首页",
+    value: "/wel/index",
     params: {},
     query: {},
     meta: {
