@@ -56,6 +56,7 @@
         padding-bottom: 20px;
         font-size: 14px;
         color: white;
+        background-color: #049ec4;
       "
     >
       <div>Copyright 2022-2023 {{ company }} 版权所有</div>
