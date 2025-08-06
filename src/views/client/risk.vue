@@ -125,9 +125,10 @@ export default {
         idCard: row.idCard,
       };
       await this.$refs.riskDialogRef.open(
-        row?.clientId,
+        row?.id,
         `${row.name}-风控报告`,
-        userInfo
+        userInfo,
+        true
       );
     },
     onRefreshList() {

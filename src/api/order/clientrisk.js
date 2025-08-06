@@ -12,6 +12,15 @@ export function getUserRiskDetail(params) {
   });
 }
 
+// 用户风控查询使用的接口 0806改
+export function getRiskDetail(params) {
+  return request({
+    url: "/api/blade-order/clientrisk/getRiskIdDetail",
+    method: "get",
+    params,
+  });
+}
+
 export const getList = (current, size, params) => {
   return request({
     url: "/api/blade-order/clientrisk/list",

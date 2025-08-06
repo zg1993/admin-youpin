@@ -84,7 +84,7 @@
 <script>
 import { DataTypeCourt, RiskType } from "@/config/enums.js";
 import { OperatorResultDict, OperatorTypeDict } from "@/const/enum";
-import { getUserRiskDetail } from "@/api/order/clientrisk";
+import { getUserRiskDetail, getRiskDetail } from "@/api/order/clientrisk";
 import operatorInfo from "../operatorInfo.vue";
 import personalInfoCourt from "../personalInfoCourt.vue";
 // import detailBaiRong from "./detailBaiRong.vue";
@@ -112,6 +112,7 @@ export default {
   },
   data() {
     return {
+      isRiskSearch: false, // 0806 判断调用接口类型
       updateTime: "",
       RiskType,
       operatorInfoData: {},
@@ -316,7 +317,8 @@ export default {
         console.log("获取最新的风控信息参数：", params);
         // return;
       }
-      return getUserRiskDetail(params)
+      const request = this.isRiskSearch ? getRiskDetail : getUserRiskDetail;
+      return request(params)
         .then((res) => {
           //风控信息 respData
           const resData = res.data?.data;
@@ -329,7 +331,8 @@ export default {
           this.loading = false;
         });
     },
-    async open(clientId, title, userInfo = {}) {
+    async open(clientId, title, userInfo = {}, isRiskSearch = false) {
+      this.isRiskSearch = isRiskSearch;
       this.$set(this, "userInfo", userInfo);
       this.clientId = clientId;
       this.title = title;
