@@ -54,6 +54,14 @@
           </div>
           <el-empty v-else description="未获取风控数据"></el-empty>
         </el-tab-pane>
+        <el-tab-pane name="tzc">
+          <span slot="label"><i class="el-icon-date"></i>探针C</span>
+          <div v-if="!isEmptyRiskInfo">
+            暂无数据
+            <!-- <online-info :data="this.onlineDurationData"></online-info> -->
+          </div>
+          <el-empty v-else description="未获取风控数据"></el-empty>
+        </el-tab-pane>
 
         <!-- <el-tab-pane :name="RiskType.BAIRONG">
           <span slot="label"><i class="el-icon-date"></i>百融</span>

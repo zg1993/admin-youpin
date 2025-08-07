@@ -85,6 +85,7 @@ export default {
               { label: "法院", value: "fy" },
               { label: "三要素", value: "yys" },
               { label: "在网时长", value: "online" },
+              { label: "探针C", value: "tzc" },
             ],
             minWidth: 80,
           },
