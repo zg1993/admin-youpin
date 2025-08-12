@@ -18,23 +18,6 @@ export default [
     ],
   },
   {
-    path: "/client",
-    component: Layout,
-    redirect: "/client/client",
-    // name: "用户列表",
-    children: [
-      {
-        path: "client",
-        name: "用户列表",
-        meta: {
-          i18n: "dashboard",
-        },
-        component: () =>
-          import(/* webpackChunkName: "views" */ "@/views/client/client.vue"),
-      },
-    ],
-  },
-  {
     path: "/test",
     component: Layout,
     redirect: "/test/index",
@@ -46,9 +29,7 @@ export default [
           i18n: "test",
         },
         component: () =>
-          import(
-            /* webpackChunkName: "views" */ "@/views/audit/approvalList.vue"
-          ),
+          import(/* webpackChunkName: "views" */ "@/views/system/menu.vue"),
         // component: () =>
         // import(/* webpackChunkName: "views" */ "@/views/system/menu.vue"),
       },
