@@ -57,8 +57,7 @@
         <el-tab-pane name="tzc">
           <span slot="label"><i class="el-icon-date"></i>探针C</span>
           <div v-if="!isEmptyRiskInfo">
-            暂无数据
-            <!-- <online-info :data="this.onlineDurationData"></online-info> -->
+            <probe-c :data="probeInfo"></probe-c>
           </div>
           <el-empty v-else description="未获取风控数据"></el-empty>
         </el-tab-pane>
@@ -102,6 +101,7 @@ import baseInfo from "./baseInfo.vue";
 // import dafuRisk from "./dafuRisk.vue";
 // import xuanbeiRisk from "./xuanbeiRisk.vue";
 import onlineInfo from "./onlineInfo.vue";
+import probeC from "./probeC.vue";
 
 export default {
   props: {
@@ -117,12 +117,14 @@ export default {
     personalInfoCourt,
     // detailBaiRong,
     radarDisplay,
+    probeC,
   },
   data() {
     return {
       isRiskSearch: false, // 0806 判断调用接口类型
       updateTime: "",
       RiskType,
+      probeInfo: {},
       operatorInfoData: {},
       personalInfoCourtData: {},
       riskInfoData: {},
@@ -182,6 +184,20 @@ export default {
           console.log("全景雷达报告 json为空!");
           this.riskInfoData = {};
         }
+        // 0812 探针C
+        if (resData.tanzhencDataJson) {
+          const probeRes = this.jsonToObj(resData.tanzhencDataJson);
+          // console.log("--------probeRes: ", probeRes);
+          if (probeRes?.data) {
+            this.probeInfo = probeRes.data;
+          } else {
+            console.log("探针C信息为空");
+            this.probeInfo = {};
+          }
+        } else {
+          this.probeInfo = {};
+        }
+        this.$set(this, "probeInfo", this.probeInfo);
         // console.log("---------: ", this.riskInfoData);
         // console.log("riskinfo: ", riskInfo);
         //在网时长 onlineDurationJson
@@ -197,7 +213,7 @@ export default {
         if (resData.onlineDurationJson) {
           const operatorRes = this.jsonToObj(resData.onlineDurationJson);
           this.onlineDurationData = operatorRes.data;
-          console.log("在网时长", this.onlineDurationData);
+          // console.log("在网时长", this.onlineDurationData);
         } else {
           console.log("在网时长 json为空!");
           this.onlineDurationData = {};
@@ -207,7 +223,7 @@ export default {
         if (resData.operatorInfoJson) {
           const operatorRes = this.jsonToObj(resData.operatorInfoJson);
           this.operatorInfoData = operatorRes.data;
-          console.log("----", this.operatorInfoData);
+          // console.log("----", this.operatorInfoData);
         } else {
           console.log("运营商三要素 json为空!");
           this.operatorInfoData = {};
@@ -258,11 +274,7 @@ export default {
             OperatorResultDict[this.operatorInfoData.result] || "--";
           this.operatorInfoData.operator =
             OperatorTypeDict[this.onlineDurationData?.TelPeriodXh?.operation];
-          console.log(
-            "this siNew",
-            this.operatorInfoData,
-            this.onlineDurationData
-          );
+          console.log(this.operatorInfoData, this.onlineDurationData);
 
           let final_decision =
             this.personalInfoCourtData?.Rule?.result?.final_decision;
@@ -372,7 +384,7 @@ export default {
 
   ::v-deep .el-tabs__content {
     margin-top: 20px;
-    min-height: 360px;
+    min-height: 420px;
   }
 }
 .updateBtn {

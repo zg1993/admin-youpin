@@ -92,6 +92,8 @@ export default {
           { label: "姓名", prop: "name", search: true, minWidth: 80 },
           { label: "手机号", prop: "phone", search: true, minWidth: 120 },
           { label: "身份证", prop: "idCard", search: true, minWidth: 120 },
+          { label: "身份证", prop: "idCard", search: true, minWidth: 120 },
+          { label: "查询时间", prop: "updateTime", minWidth: 130 },
         ],
       },
       data: [],
