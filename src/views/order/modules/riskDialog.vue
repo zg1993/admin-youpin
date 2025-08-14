@@ -15,6 +15,13 @@
 
     <div v-loading="loading" class="my-custom-spinner">
       <el-tabs type="card" v-model="activeTab">
+        <el-tab-pane name="tzc">
+          <span slot="label"><i class="el-icon-date"></i>探针C</span>
+          <div v-if="!isEmptyRiskInfo">
+            <probe-c :data="probeInfo"></probe-c>
+          </div>
+          <el-empty v-else description="未获取风控数据"></el-empty>
+        </el-tab-pane>
         <el-tab-pane v-if="risk('buer')" name="xb">
           <span slot="label"><i class="el-icon-date"></i>新颜</span>
           <div v-if="!isEmptyRiskInfo">
@@ -30,7 +37,6 @@
           </div>
           <el-empty v-else description="未获取风控数据"></el-empty>
         </el-tab-pane>
-
         <el-tab-pane name="fy">
           <span slot="label"><i class="el-icon-date"></i>法院</span>
           <div v-if="!isEmptyRiskInfo">
@@ -51,13 +57,6 @@
           <span slot="label"><i class="el-icon-date"></i>在网时长</span>
           <div v-if="!isEmptyRiskInfo">
             <online-info :data="this.onlineDurationData"></online-info>
-          </div>
-          <el-empty v-else description="未获取风控数据"></el-empty>
-        </el-tab-pane>
-        <el-tab-pane name="tzc">
-          <span slot="label"><i class="el-icon-date"></i>探针C</span>
-          <div v-if="!isEmptyRiskInfo">
-            <probe-c :data="probeInfo"></probe-c>
           </div>
           <el-empty v-else description="未获取风控数据"></el-empty>
         </el-tab-pane>
@@ -137,7 +136,7 @@ export default {
       clientId: "",
       isEmptyRiskInfo: false,
       loading: true,
-      activeTab: "xb",
+      activeTab: "tzc",
       formData: {},
       title: "风控报告",
       DataTypeCourt,
@@ -362,7 +361,7 @@ export default {
       this.visible = true;
     },
     handleClose(done) {
-      this.activeTab = "xb";
+      this.activeTab = "tzc";
       // this.formData = {};
       done();
     },

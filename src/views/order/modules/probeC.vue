@@ -1,30 +1,26 @@
 <template>
   <div class="main">
-    <div v-if="Object.keys(data).length">
-      <div class="report">
-        探针C查询结果：<span :class="`result${data.result_code}`">{{
-          resultDic[data.result_code] || "无"
-        }}</span>
-      </div>
-      <el-row :gutter="20">
-        <el-col
-          v-for="(item, index) in arr"
-          :key="index"
-          :span="item.span ?? 8"
-        >
-          <div class="item">
-            <div class="item-header">{{ item.text }}</div>
-            <div
-              class="item-content"
-              :class="{ 'item-color': item.value !== null }"
-            >
-              {{ item.value == null ? "无" : item.value + item.unit }}
-            </div>
-          </div>
-        </el-col>
-      </el-row>
+    <!-- <div v-if="Object.keys(data).length"> -->
+    <div class="report">
+      探针C查询结果：<span :class="`result${data.result_code}`">{{
+        resultDic[data.result_code] || "无"
+      }}</span>
     </div>
-    <el-empty description="未获取探针C信息" size="100" v-else></el-empty>
+    <el-row :gutter="20">
+      <el-col v-for="(item, index) in arr" :key="index" :span="item.span ?? 8">
+        <div class="item">
+          <div class="item-header">{{ item.text }}</div>
+          <div
+            class="item-content"
+            :class="{ 'item-color': item.value !== null }"
+          >
+            {{ item.value == null ? "无" : item.value + item.unit }}
+          </div>
+        </div>
+      </el-col>
+    </el-row>
+    <!-- </div> -->
+    <!-- <el-empty description="未获取探针C信息" size="100" v-else></el-empty> -->
   </div>
 </template>
 <script>
@@ -104,7 +100,8 @@ export default {
           console.log("watch: newvaleu", newVal);
           this.init();
         } else {
-          this.reset();
+          // this.reset();
+          this.init();
         }
       },
     },
