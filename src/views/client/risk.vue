@@ -18,6 +18,7 @@
       @current-change="currentChange"
       @size-change="sizeChange"
       @on-load="onLoad"
+      :search.sync="search"
     >
       <template #menu="{ row }">
         <el-button type="text" size="small" @click="handleDetail(row)"
@@ -48,6 +49,7 @@ export default {
   },
   data() {
     return {
+      search: { riskQueryFactor: ["xb"] },
       exportQueryStartTime: "",
       exportQueryEndTime: "",
       form: {},
