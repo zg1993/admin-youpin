@@ -7,22 +7,24 @@
     append-to-body="true"
     :before-close="handleClose"
   >
-    <el-popconfirm title="确认获取最新报告数据吗？" @confirm="onClick">
-      <el-button type="danger" class="updateBtn" slot="reference"
-        >获取最新报告数据</el-button
-      >
-    </el-popconfirm>
-
+    <div class="header">
+      <el-popconfirm title="确认获取最新报告数据吗？" @confirm="onClick">
+        <el-button type="danger" class="updateBtn" slot="reference"
+          >获取最新报告数据</el-button
+        >
+      </el-popconfirm>
+      <span class="search-time">最后查询时间：{{ searchTime || "暂无" }} </span>
+    </div>
     <div v-loading="loading" class="my-custom-spinner">
       <el-tabs type="card" v-model="activeTab">
-        <el-tab-pane name="tzc">
+        <el-tab-pane :name="RiskType.TZC">
           <span slot="label"><i class="el-icon-date"></i>探针C</span>
           <div v-if="!isEmptyRiskInfo">
             <probe-c :data="probeInfo"></probe-c>
           </div>
           <el-empty v-else description="未获取风控数据"></el-empty>
         </el-tab-pane>
-        <el-tab-pane v-if="risk('buer')" name="xb">
+        <el-tab-pane v-if="risk('buer')" :name="RiskType.XY">
           <span slot="label"><i class="el-icon-date"></i>新颜</span>
           <div v-if="!isEmptyRiskInfo">
             <base-info :data="userInfo"></base-info>
@@ -30,10 +32,7 @@
             <personal-info-court
               :courtData="personalInfoCourtData"
             ></personal-info-court> -->
-            <radar-display
-              :data="this.riskInfoData"
-              :update-time="updateTime"
-            ></radar-display>
+            <radar-display :data="this.riskInfoData"></radar-display>
           </div>
           <el-empty v-else description="未获取风控数据"></el-empty>
         </el-tab-pane>
@@ -44,7 +43,7 @@
           </div>
           <el-empty v-else description="未获取风控数据"></el-empty>
         </el-tab-pane>
-        <el-tab-pane name="fy">
+        <el-tab-pane :name="RiskType.FY">
           <span slot="label"><i class="el-icon-date"></i>法院</span>
           <div v-if="!isEmptyRiskInfo">
             <personal-info-court
@@ -53,14 +52,14 @@
           </div>
           <el-empty v-else description="未获取风控数据"></el-empty>
         </el-tab-pane>
-        <el-tab-pane name="yys">
+        <el-tab-pane :name="RiskType.SYS">
           <span slot="label"><i class="el-icon-date"></i>三要素</span>
           <div v-if="!isEmptyRiskInfo">
             <operator-info :data="this.operatorInfoData"></operator-info>
           </div>
           <el-empty v-else description="未获取风控数据"></el-empty>
         </el-tab-pane>
-        <el-tab-pane name="online">
+        <el-tab-pane :name="RiskType.ONLINE">
           <span slot="label"><i class="el-icon-date"></i>在网时长</span>
           <div v-if="!isEmptyRiskInfo">
             <online-info :data="this.onlineDurationData"></online-info>
@@ -131,7 +130,14 @@ export default {
     return {
       payBehaviorInfo: {},
       isRiskSearch: false, // 0806 判断调用接口类型
-      updateTime: "",
+      updateTimeDict: {
+        [RiskType.TZC]: "",
+        [RiskType.XY]: "",
+        [RiskType.PAY]: "",
+        [RiskType.FY]: "",
+        [RiskType.SYS]: "",
+        [RiskType.ONLINE]: "",
+      },
       RiskType,
       probeInfo: {},
       operatorInfoData: {},
@@ -146,12 +152,17 @@ export default {
       clientId: "",
       isEmptyRiskInfo: false,
       loading: true,
-      activeTab: "tzc",
+      activeTab: RiskType.TZC,
       formData: {},
       title: "风控报告",
       DataTypeCourt,
       visible: false,
     };
+  },
+  computed: {
+    searchTime() {
+      return this.updateTimeDict[this.activeTab];
+    },
   },
   mounted() {
     // this.onLoad();
@@ -179,7 +190,16 @@ export default {
       if (Object.keys(resData).length) {
         this.isEmptyRiskInfo = false;
         // console.log("---", resData);
-        this.updateTime = resData?.updateTime || "";
+
+        // 0924 时间处理
+
+        this.updateTimeDict[RiskType.TZC] = resData?.tanzhencUpdateTime;
+        this.updateTimeDict[RiskType.XY] = resData?.respUpdateTime;
+        this.updateTimeDict[RiskType.PAY] = resData?.zfxwLeaseUpdateTime;
+        this.updateTimeDict[RiskType.FY] = resData?.personalUpdateTime;
+        this.updateTimeDict[RiskType.SYS] = resData?.operatorUpdateTime;
+        this.updateTimeDict[RiskType.ONLINE] = resData?.onlineUpdateTime;
+
         if (resData.respData) {
           const riskRes = this.jsonToObj(resData.respData);
           // console.log("riskRes: ", riskRes);
@@ -407,5 +427,15 @@ export default {
 }
 .updateBtn {
   margin-bottom: 16px;
+}
+.header {
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  .search-time {
+    color: #999;
+    margin-left: 16px;
+    font-size: 14px;
+  }
 }
 </style>

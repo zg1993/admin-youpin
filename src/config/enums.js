@@ -13,9 +13,14 @@ export const RiskType = {
   XUANBEI: "xuanbeilease", // 轩贝租赁信息
   // BILL: "waterBill", // 流水报告
   // CREDIT: "creditauth", // 征信报告
-  // TZC: "tzc", // 征信报告
-  PAY: "zfxw", // zfxw  支付行为  tsmd  殊名单验证
+
   // LIST: "tsmd",
+  TZC: "tzc",
+  XY: "xb",
+  PAY: "zfxw", // zfxw  支付行为
+  FY: "fy",
+  SYS: "yys",
+  ONLINE: "online",
 };
 
 export const RiskInfo = {

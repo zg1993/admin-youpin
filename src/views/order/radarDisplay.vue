@@ -2,7 +2,7 @@
   <div class="main">
     <div class="header">
       <div class="header-title">全景雷达报告</div>
-      <div class="header-date">报告生成时间：{{ updateTime }}</div>
+      <!-- <div class="header-date">报告生成时间：{{ updateTime }}</div> -->
     </div>
     <div class="subtitle">多头查询报告</div>
     <progress-radar :data="data" class="region"></progress-radar>
