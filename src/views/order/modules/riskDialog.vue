@@ -37,6 +37,13 @@
           </div>
           <el-empty v-else description="未获取风控数据"></el-empty>
         </el-tab-pane>
+        <el-tab-pane v-if="risk('buer')" :name="RiskType.PAY">
+          <span slot="label"><i class="el-icon-date"></i>支付行为</span>
+          <div v-if="Object.keys(payBehaviorInfo).length">
+            <pay-behavior-risk :data="payBehaviorInfo"></pay-behavior-risk>
+          </div>
+          <el-empty v-else description="未获取风控数据"></el-empty>
+        </el-tab-pane>
         <el-tab-pane name="fy">
           <span slot="label"><i class="el-icon-date"></i>法院</span>
           <div v-if="!isEmptyRiskInfo">
@@ -60,13 +67,7 @@
           </div>
           <el-empty v-else description="未获取风控数据"></el-empty>
         </el-tab-pane>
-        <el-tab-pane v-if="risk('buer')" :name="RiskType.PAY">
-          <span slot="label"><i class="el-icon-date"></i>支付行为</span>
-          <div v-if="Object.keys(payBehaviorInfo).length">
-            <pay-behavior-risk :data="payBehaviorInfo"></pay-behavior-risk>
-          </div>
-          <el-empty v-else description="未获取风控数据"></el-empty>
-        </el-tab-pane>
+
         <!-- <el-tab-pane :name="RiskType.BAIRONG">
           <span slot="label"><i class="el-icon-date"></i>百融</span>
           <div v-if="!isEmptyRiskInfo">
