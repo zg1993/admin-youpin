@@ -113,8 +113,8 @@ module.exports = {
         // target: 'http://manage.xzzuji.cn',
         // target: 'http://manage.yiguozuwu.cn',
         // target: 'http://192.168.0.60:80', // 本地联调
+        target: "https://api.qbclub.club", // 本地联调
         // target: "https://api.jindisc.com", // 本地联调
-        target: "https://api.jindisc.com", // 本地联调
         // target: "http://192.168.0.44", // hl
         // target: "http://192.168.0.211", //xyh 211
         // target: "http://192.168.0.24", //gc
