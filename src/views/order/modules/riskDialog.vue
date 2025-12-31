@@ -60,7 +60,13 @@
           </div>
           <el-empty v-else description="未获取风控数据"></el-empty>
         </el-tab-pane>
-
+        <el-tab-pane v-if="risk('buer')" :name="RiskType.PAY">
+          <span slot="label"><i class="el-icon-date"></i>支付行为</span>
+          <div v-if="Object.keys(payBehaviorInfo).length">
+            <pay-behavior-risk :data="payBehaviorInfo"></pay-behavior-risk>
+          </div>
+          <el-empty v-else description="未获取风控数据"></el-empty>
+        </el-tab-pane>
         <!-- <el-tab-pane :name="RiskType.BAIRONG">
           <span slot="label"><i class="el-icon-date"></i>百融</span>
           <div v-if="!isEmptyRiskInfo">
@@ -101,12 +107,14 @@ import baseInfo from "./baseInfo.vue";
 // import xuanbeiRisk from "./xuanbeiRisk.vue";
 import onlineInfo from "./onlineInfo.vue";
 import probeC from "./probeC.vue";
+import payBehaviorRisk from "./payBehaviorRisk.vue";
 
 export default {
   props: {
     data: { type: Object, default: () => ({}) },
   },
   components: {
+    payBehaviorRisk,
     onlineInfo,
     // xuanbeiRisk,
     // dafuRisk,
@@ -120,6 +128,7 @@ export default {
   },
   data() {
     return {
+      payBehaviorInfo: {},
       isRiskSearch: false, // 0806 判断调用接口类型
       updateTime: "",
       RiskType,
@@ -183,6 +192,15 @@ export default {
           console.log("全景雷达报告 json为空!");
           this.riskInfoData = {};
         }
+        // 支付行为分 1222
+        if (resData.zfxwLeaseDataJson) {
+          const payRes = this.jsonToObj(resData.zfxwLeaseDataJson);
+          this.payBehaviorInfo = payRes.data;
+        } else {
+          console.log("支付行为分 json为空!");
+          this.payBehaviorInfo = {};
+        }
+        this.$set(this, "payBehaviorInfo", this.payBehaviorInfo);
         // 0812 探针C
         if (resData.tanzhencDataJson) {
           const probeRes = this.jsonToObj(resData.tanzhencDataJson);

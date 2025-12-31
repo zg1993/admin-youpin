@@ -11,6 +11,11 @@ export const RiskType = {
   XINYAN: "xinyan", //新颜
   TIANCHUANG: "tianchuang", //天创⼤福分
   XUANBEI: "xuanbeilease", // 轩贝租赁信息
+  // BILL: "waterBill", // 流水报告
+  // CREDIT: "creditauth", // 征信报告
+  // TZC: "tzc", // 征信报告
+  PAY: "zfxw", // zfxw  支付行为  tsmd  殊名单验证
+  // LIST: "tsmd",
 };
 
 export const RiskInfo = {
@@ -246,6 +251,90 @@ export const ProduceTypeRiskStrategy = {
   100086: "汽车金融",
   100087: "线下消费分期",
   100099: "其他",
+};
+
+//特殊名单
+export const TimeListStr = {
+  m1: "近1个月",
+  m3: "近3个月",
+  m6: "近6个月",
+  m12: "近12个月",
+  m36: "近36个月",
+};
+
+export const ListPlatformType = {
+  nbank_risk: "非银(含全部非银类型)风险",
+  all_risk_cnt: "所有特殊名单",
+  all_risk_orgnum: "所有申请机构数量",
+  court_bad: "法院失信人",
+  court_executed: "法院被执行人",
+  bank_bad: "银行(含信用卡)中风险",
+  bank_overdue: "银行(含信用卡)一般风险",
+  bank_lost: "银行(含信用卡)高风险",
+  nbank_bad: "非银(含全部非银类型)中风险",
+  nbank_overdue: "非银(含全部非银类型)一般风险",
+  nbank_lost: "非银(含全部非银类型)高风险",
+  nbank_nsloan_bad: "非银-持牌网络小贷中风险",
+  nbank_nsloan_overdue: "非银-持牌网络小贷一般风险",
+  nbank_nsloan_lost: "非银-持牌网络小贷高风险",
+  nbank_sloan_bad: "非银-持牌小贷中风险",
+  nbank_sloan_overdue: "非银-持牌小贷一般风险",
+  nbank_sloan_lost: "非银-持牌小贷高风险",
+  nbank_cons_bad: "非银-持牌消费金融中风险",
+  nbank_cons_overdue: "非银-持牌消费金融一般风险",
+  nbank_cons_lost: "非银-持牌消费金融高风险",
+  nbank_finlea_bad: "非银-持牌融资租赁中风险",
+  nbank_finlea_overdue: "非银-持牌融资租赁一般风险",
+  nbank_finlea_lost: "非银-持牌融资租赁高风险",
+  nbank_autofin_bad: "非银-持牌汽车金融中风险",
+  nbank_autofin_overdue: "非银-持牌汽车金融一般风险",
+  nbank_autofin_lost: "非银-持牌汽车金融高风险",
+  nbank_other_bad: "非银-其他中风险",
+  nbank_other_overdue: "非银-其他一般风险",
+  nbank_other_lost: "非银-其他高风险",
+};
+
+export const ListType = {
+  Rule_name_odr0000331: "近两年命中法院失信人",
+  Rule_weight_odr0000331: "近两年命中法院失信人权重",
+  Rule_name_odr0000332: "两年前命中法院失信人",
+  Rule_weight_odr0000332: "两年前命中法院失信人权重",
+  Rule_name_odr0000333: "近两年命中法院被执行人",
+  Rule_weight_odr0000333: "近两年命中法院被执行人权重",
+  Rule_name_odr0000334: "两年前命中法院被执行人",
+  Rule_weight_odr0000334: "两年前命中法院被执行人权重",
+  Rule_name_odr0000335: "近两年命中银行高风险",
+  Rule_weight_odr0000335: "近两年命中银行高风险权重",
+  Rule_name_odr0000336: "两年前命中银行高风险",
+  Rule_weight_odr0000336: "两年前命中银行高风险权重",
+  Rule_name_odr0000337: "近两年命中银行中风险",
+  Rule_weight_odr0000337: "近两年命中银行中风险权重",
+  Rule_name_odr0000338: "两年前命中银行中风险",
+  Rule_weight_odr0000338: "两年前命中银行中风险权重",
+  Rule_name_odr0000339: "近两年命中银行一般风险",
+  Rule_weight_odr0000339: "近两年命中银行一般风险权重",
+  Rule_name_odr0000340: "两年前命中银行一般风险",
+  Rule_weight_odr0000340: "两年前命中银行一般风险权重",
+  Rule_name_odr0000341: "近两年命中非银高风险",
+  Rule_weight_odr0000341: "近两年命中非银高风险权重",
+  Rule_name_odr0000342: "两年前命中非银高风险",
+  Rule_weight_odr0000342: "两年前命中非银高风险权重",
+  Rule_name_odr0000343: "近两年命中非银中风险",
+  Rule_weight_odr0000343: "近两年命中非银中风险权重",
+  Rule_name_odr0000344: "两年前命中非银中风险",
+  Rule_weight_odr0000344: "两年前命中非银中风险权重",
+  Rule_name_odr0000345: "近两年命中非银一般风险",
+  Rule_weight_odr0000345: "近两年命中非银一般风险权重",
+  Rule_name_odr0000346: "两年前命中非银一般风险",
+  Rule_weight_odr0000346: "两年前命中非银一般风险权重",
+  Rule_name_odr0000347: "命中银行中风险次数较多",
+  Rule_weight_odr0000347: "命中银行中风险次数较多权重",
+  Rule_name_odr0000348: "命中银行一般风险次数较多",
+  Rule_weight_odr0000348: "命中银行一般风险次数较多权重",
+  Rule_name_odr0000349: "命中非银中风险次数较多",
+  Rule_weight_odr0000349: "命中非银中风险次数较多权重",
+  Rule_name_odr0000350: "命中非银一般风险次数较多",
+  Rule_weight_odr0000350: "命中非银一般风险次数较多权重",
 };
 
 // ApplyLoanStr 可疑行为 反欺诈规则-借贷意向验证相关字段含义
