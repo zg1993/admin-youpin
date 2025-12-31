@@ -88,6 +88,7 @@ export default {
               { label: "三要素", value: "yys" },
               { label: "在网时长", value: "online" },
               { label: "探针C", value: "tzc" },
+              { label: "支付行为", value: "zfxw" },
             ],
             minWidth: 80,
           },
