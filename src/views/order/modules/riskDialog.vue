@@ -322,9 +322,13 @@ export default {
           if (this.operatorInfoData) {
             this.operatorInfoData.resultMsg =
               OperatorResultDict[this.operatorInfoData.result] || "--";
-            this.operatorInfoData.operator =
-              OperatorTypeDict[this.onlineDurationData?.TelPeriodXh?.operation];
-            console.log(this.operatorInfoData, this.onlineDurationData);
+            if (this.onlineDurationData?.TelPeriodXh) {
+              this.operatorInfoData.operator =
+                OperatorTypeDict[
+                  this.onlineDurationData?.TelPeriodXh?.operation
+                ];
+            }
+            // console.log(this.operatorInfoData, this.onlineDurationData);
           }
           let final_decision =
             this.personalInfoCourtData?.Rule?.result?.final_decision;

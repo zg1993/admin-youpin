@@ -16,7 +16,12 @@
           <i class="el-icon-user"></i>
           运营商
         </template>
-        {{ operatoinDict[data.isp] || data.operator || "--" }}
+        {{
+          operatoinDict[data.isp] ||
+          operatoinDict[data.operator] ||
+          data.operator ||
+          "--"
+        }}
       </el-descriptions-item>
 
       <el-descriptions-item>
@@ -67,7 +72,7 @@ export default {
     data: {
       immediate: true,
       handler(newVal) {
-        // console.log("watch operator: ", newVal?.isp);
+        console.log("watch operator: ", newVal?.isp, this.data);
       },
     },
   },
