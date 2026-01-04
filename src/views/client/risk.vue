@@ -37,8 +37,10 @@ import { mapGetters } from "vuex";
 import { trimmedParams } from "@/util/util";
 import riskDialog from "@/views/order/modules/riskDialog.vue";
 import { strictChinaMobileRegex, idCardPattern } from "@/const/regexValidate";
+import { RiskTypeDict } from "@/config/enums";
 
 export default {
+  name: "RiskSearch",
   components: { riskDialog },
   props: {
     //是否分配
@@ -69,6 +71,7 @@ export default {
         tip: false,
         border: true,
         index: true,
+        indexWidth: 55,
         viewBtn: true,
         selection: false,
         searchBtnText: "风控查询",
@@ -82,14 +85,10 @@ export default {
             hide: true,
             type: "select",
             multiple: true,
-            dicData: [
-              { label: "新颜", value: "xb" },
-              { label: "法院", value: "fy" },
-              { label: "三要素", value: "yys" },
-              { label: "在网时长", value: "online" },
-              { label: "探针C", value: "tzc" },
-              { label: "支付行为", value: "zfxw" },
-            ],
+            dicData: Object.entries(RiskTypeDict).map(([k, v]) => ({
+              label: v,
+              value: k,
+            })),
             minWidth: 80,
           },
           { label: "姓名", prop: "name", search: true, minWidth: 80 },

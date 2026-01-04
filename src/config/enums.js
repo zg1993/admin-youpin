@@ -23,6 +23,15 @@ export const RiskType = {
   ONLINE: "online",
 };
 
+export const RiskTypeDict = {
+  [RiskType.XY]: "新颜",
+  [RiskType.FY]: "法院",
+  [RiskType.SYS]: "三要素",
+  [RiskType.ONLINE]: "在网时长",
+  [RiskType.TZC]: "探针C",
+  [RiskType.PAY]: "支付行为",
+};
+
 export const RiskInfo = {
   //申请雷达报告详情 apply_report_detail
   A22160001: "申请准入分", // 0-1000

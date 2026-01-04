@@ -54,10 +54,17 @@
         </el-tab-pane>
         <el-tab-pane :name="RiskType.SYS">
           <span slot="label"><i class="el-icon-date"></i>三要素</span>
-          <div v-if="!isEmptyRiskInfo">
+          <div v-if="operatorInfoData">
             <operator-info :data="this.operatorInfoData"></operator-info>
           </div>
-          <el-empty v-else description="未获取风控数据"></el-empty>
+          <el-empty
+            v-else
+            :description="
+              updateTimeDict[RiskType.SYS]
+                ? '获取风控数据失败'
+                : '未获取风控数据'
+            "
+          ></el-empty>
         </el-tab-pane>
         <el-tab-pane :name="RiskType.ONLINE">
           <span slot="label"><i class="el-icon-date"></i>在网时长</span>
@@ -192,7 +199,6 @@ export default {
         // console.log("---", resData);
 
         // 0924 时间处理
-
         this.updateTimeDict[RiskType.TZC] = resData?.tanzhencUpdateTime;
         this.updateTimeDict[RiskType.XY] = resData?.respUpdateTime;
         this.updateTimeDict[RiskType.PAY] = resData?.zfxwLeaseUpdateTime;
@@ -261,7 +267,7 @@ export default {
         if (resData.operatorInfoJson) {
           const operatorRes = this.jsonToObj(resData.operatorInfoJson);
           this.operatorInfoData = operatorRes.data;
-          // console.log("----", this.operatorInfoData);
+          // console.log("运营商----", this.operatorInfoData);
         } else {
           console.log("运营商三要素 json为空!");
           this.operatorInfoData = {};
@@ -307,13 +313,19 @@ export default {
 
         // 0708 风控报告字段变动
         const isNew = resData?.isNew; // 1代表是新的结构，需要特殊处理
+        // console.log(
+        //   "----- isNew: ",
+        //   isNew,
+        //   this.operatorUpdateTime[RiskType.SYS]
+        // );
         if (isNew === 1) {
-          this.operatorInfoData.resultMsg =
-            OperatorResultDict[this.operatorInfoData.result] || "--";
-          this.operatorInfoData.operator =
-            OperatorTypeDict[this.onlineDurationData?.TelPeriodXh?.operation];
-          console.log(this.operatorInfoData, this.onlineDurationData);
-
+          if (this.operatorInfoData) {
+            this.operatorInfoData.resultMsg =
+              OperatorResultDict[this.operatorInfoData.result] || "--";
+            this.operatorInfoData.operator =
+              OperatorTypeDict[this.onlineDurationData?.TelPeriodXh?.operation];
+            console.log(this.operatorInfoData, this.onlineDurationData);
+          }
           let final_decision =
             this.personalInfoCourtData?.Rule?.result?.final_decision;
           let final_weight =
